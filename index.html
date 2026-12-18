@@ -6,36 +6,274 @@
   <title>TopUpGo</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 16px; text-align: center; }
-    .card { background: #1e293b; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    button { width: 100%; padding: 12px; margin-top: 8px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font-size: 15px; cursor: pointer; }
-    button:disabled { opacity: 0.5; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px;
+      min-height: 100vh;
+    }
+
+    /* Шапка как на скриншоте */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #14192b;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* Логотип TopUpGo в градиенте */
+    .logo {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .logo-top {
+      background: linear-gradient(135deg, #22d3ee, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-go {
+      background: linear-gradient(135deg, #a855f7, #facc15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Зелёная точка + онлайн */
+    .online-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .online-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.82); opacity: 0.65; }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Баланс со звездой */
+    .balance-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #1c2238;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Кнопка Пожертвовать */
+    .donate-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .donate-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Аватар профиля */
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e879f9;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #94a3b8;
+      border: 2px solid #14192b;
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+    }
+
+    /* Карточки симулятора */
+    .card {
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #res {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+
+    #inv {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
   </style>
 </head>
 <body>
-  <h3>TopUpGo</h3>
-  <div class="card">
-    <div>Баланс: <b id="bal">100</b></div>
-    <button id="daily" onclick="daily()">Daily (+100)</button>
-  </div>
-  <div class="card">
-    <button onclick="openCase()">Кейс (50)</button>
-    <div id="res" style="margin-top:8px;"></div>
-  </div>
-  <div class="card">
-    <button id="task" onclick="task()">Задание (+50)</button>
-    <div id="inv" style="margin-top:8px;font-size:13px;"></div>
-  </div>
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-top">TopUp</span><span class="logo-go">Go</span>
+      </div>
+      <div class="online-badge">
+        <span class="online-dot"></span>
+        <span id="online">1</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="balance-pill">
+        <span>⭐</span>
+        <span id="bal">100</span>
+      </div>
+      <button class="donate-btn" onclick="donate()">Пожертвовать</button>
+      <div class="avatar" id="avatar">
+        PM
+        <span class="avatar-dot"></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <div>Ежедневная награда</div>
+      <button class="btn" id="daily" onclick="daily()">Забрать Daily (+100)</button>
+    </div>
+
+    <div class="card">
+      <div>Кейс TopUpGo</div>
+      <button class="btn" onclick="openCase()">Открыть кейс (50)</button>
+      <div id="res"></div>
+    </div>
+
+    <div class="card">
+      <div>Задания</div>
+      <button class="btn" id="task" onclick="task()">Выполнить задание (+50)</button>
+      <div id="inv"></div>
+    </div>
+  </main>
+
   <script>
     const tg = window.Telegram?.WebApp;
-    tg?.ready(); tg?.expand();
+    tg?.ready();
+    tg?.expand();
+
+    // Подставляем инициалы из Telegram, если открыто в Mini App
+    const user = tg?.initDataUnsafe?.user;
+    if (user?.first_name) {
+      const f = user.first_name[0] || "";
+      const l = user.last_name?.[0] || "";
+      document.getElementById("avatar").childNodes[0].textContent = (f + l).toUpperCase();
+    }
+
     const pool = ["Common TopUpGo", "Rare TopUpGo", "Epic TopUpGo", "Legendary TopUpGo"];
     let s = JSON.parse(localStorage.getItem("topupgo") || '{"bal":100,"last":0,"done":false,"inv":[]}');
-    const save = () => { localStorage.setItem("topupgo", JSON.stringify(s)); render(); };
-    const daily = () => { if (Date.now() - s.last < 86400000) return; s.bal += 100; s.last = Date.now(); save(); };
-    const task = () => { if (s.done) return; s.done = true; s.bal += 50; save(); };
+
+    const save = () => {
+      localStorage.setItem("topupgo", JSON.stringify(s));
+      render();
+    };
+
+    const donate = () => {
+      alert("Раздел «Пожертвовать» пока в разработке :)");
+    };
+
+    const daily = () => {
+      if (Date.now() - s.last < 86400000) return;
+      s.bal += 100;
+      s.last = Date.now();
+      save();
+    };
+
+    const task = () => {
+      if (s.done) return;
+      s.done = true;
+      s.bal += 50;
+      save();
+    };
+
     const openCase = () => {
-      if (s.bal < 50) return alert("Мало монет");
+      if (s.bal < 50) return alert("Мало звёзд");
       s.bal -= 50;
       const r = Math.random() * 100;
       const item = r < 60 ? pool[0] : r < 88 ? pool[1] : r < 98 ? pool[2] : pool[3];
@@ -43,15 +281,24 @@
       document.getElementById("res").textContent = "Выпало: " + item;
       save();
     };
+
     const render = () => {
       document.getElementById("bal").textContent = s.bal;
       document.getElementById("daily").disabled = Date.now() - s.last < 86400000;
       document.getElementById("task").disabled = s.done;
       document.getElementById("inv").textContent = "Инвентарь: " + (s.inv.slice(-5).join(", ") || "пусто");
     };
+
+    // Счётчик онлайна (на GitHub Pages без сервера нельзя видеть других юзеров)
+    // TODO: чтобы онлайн был настоящим для всех, нужен WebSocket / Supabase / Firebase
+    let onlineCount = 1;
+    const onlineEl = document.getElementById("online");
+    const updateOnline = () => {
+      onlineEl.textContent = onlineCount;
+    };
+    updateOnline();
+
     render();
   </script>
 </body>
 </html>
-
-
