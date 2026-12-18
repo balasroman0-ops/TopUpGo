@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>TopUpGo</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -16,11 +16,40 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #0f172a;
       color: #fff;
-      padding: 12px;
+      padding: 12px 12px 105px;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* Шапка как на скриншоте */
+    /* Экран входа с логотипом по центру */
+    .splash {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .splash.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .splash .logo {
+      font-size: 46px;
+      letter-spacing: -1px;
+      animation: splashPop 0.9s ease-out;
+    }
+
+    @keyframes splashPop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Шапка */
     .header {
       display: flex;
       align-items: center;
@@ -136,24 +165,39 @@
       justify-content: center;
       position: relative;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .avatar-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #94a3b8;
+      background: #22c55e;
       border: 2px solid #14192b;
-      position: absolute;
-      right: -1px;
-      bottom: -1px;
+      position: fixed;
+      display: none;
     }
 
-    /* Карточки симулятора */
+    /* Вкладки контента */
+    .tab-page {
+      display: none;
+    }
+
+    .tab-page.active {
+      display: block;
+    }
+
     .card {
       background: #1e293b;
       border-radius: 14px;
-      padding: 14px;
+      padding: 16px;
       margin-bottom: 12px;
       text-align: center;
     }
@@ -161,7 +205,7 @@
     .btn {
       width: 100%;
       padding: 12px;
-      margin-top: 8px;
+      margin-top: 10px;
       border: 0;
       border-radius: 10px;
       background: #2563eb;
@@ -186,10 +230,73 @@
       margin-top: 10px;
       font-size: 13px;
       color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    /* Нижнее меню как на скриншоте (со снегом сверху) */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 420px;
+      z-index: 100;
+    }
+
+    .snow-cap {
+      position: absolute;
+      top: -12px;
+      left: 8px;
+      right: 8px;
+      height: 22px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .bottom-nav {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(38, 43, 74, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      padding: 5px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      z-index: 1;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: #a5b0cf;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active {
+      background: rgba(99, 108, 155, 0.65);
+      color: #ffffff;
     }
   </style>
 </head>
 <body>
+  <!-- Экран входа с логотипом -->
+  <div class="splash" id="splash">
+    <div class="logo">
+      <span class="logo-top">TopUp</span><span class="logo-go">Go</span>
+    </div>
+  </div>
+
+  <!-- Верхняя шапка -->
   <header class="header">
     <div class="header-left">
       <div class="logo">
@@ -207,44 +314,100 @@
         <span id="bal">100</span>
       </div>
       <button class="donate-btn" onclick="donate()">Пожертвовать</button>
-      <div class="avatar" id="avatar">
-        PM
-        <span class="avatar-dot"></span>
-      </div>
+      <div class="avatar" id="avatar">PM</div>
     </div>
   </header>
 
+  <!-- Контент вкладок -->
   <main>
-    <div class="card">
-      <div>Ежедневная награда</div>
-      <button class="btn" id="daily" onclick="daily()">Забрать Daily (+100)</button>
-    </div>
+    <section class="tab-page active" id="tab-games">
+      <div class="card">
+        <div>Раздел «Игры»</div>
+        <div style="margin-top: 8px; font-size: 13px; color: #94a3b8;">
+          Здесь скоро появятся мини-игры TopUpGo :)
+        </div>
+      </div>
+    </section>
 
-    <div class="card">
-      <div>Кейс TopUpGo</div>
-      <button class="btn" onclick="openCase()">Открыть кейс (50)</button>
-      <div id="res"></div>
-    </div>
+    <section class="tab-page" id="tab-cases">
+      <div class="card">
+        <div>Кейс TopUpGo</div>
+        <button class="btn" onclick="openCase()">Открыть кейс (50 ⭐)</button>
+        <div id="res"></div>
+      </div>
+      <div class="card">
+        <div>Инвентарь</div>
+        <div id="inv">пусто</div>
+      </div>
+    </section>
 
-    <div class="card">
-      <div>Задания</div>
-      <button class="btn" id="task" onclick="task()">Выполнить задание (+50)</button>
-      <div id="inv"></div>
-    </div>
+    <section class="tab-page" id="tab-tasks">
+      <div class="card">
+        <div>Задания</div>
+        <button class="btn" id="task" onclick="task()">Выполнить задание (+50 ⭐)</button>
+      </div>
+    </section>
+
+    <section class="tab-page" id="tab-bonuses">
+      <div class="card">
+        <div>Ежедневный бонус</div>
+        <button class="btn" id="daily" onclick="daily()">Забрать Daily (+100 ⭐)</button>
+      </div>
+    </section>
   </main>
+
+  <!-- Нижнее меню со снегом -->
+  <div class="bottom-nav-wrap">
+    <svg class="snow-cap" viewBox="0 0 400 24" preserveAspectRatio="none">
+      <path d="M0,18 C20,4 45,14 70,9 C95,4 125,0 155,10 C180,18 205,2 235,8 C265,14 295,1 325,9 C350,15 375,4 400,16 L400,24 L0,24 Z" fill="url(#snowGrad)" />
+      <defs>
+        <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f8fbff" />
+          <stop offset="100%" stop-color="#cbd5e1" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="switchTab('games', this)">Игры</button>
+      <button class="nav-btn" onclick="switchTab('cases', this)">Кейсы</button>
+      <button class="nav-btn" onclick="switchTab('tasks', this)">Задания</button>
+      <button class="nav-btn" onclick="switchTab('bonuses', this)">Бонусы</button>
+    </nav>
+  </div>
 
   <script>
     const tg = window.Telegram?.WebApp;
     tg?.ready();
     tg?.expand();
 
-    // Подставляем инициалы из Telegram, если открыто в Mini App
+    // Прячем экран загрузки через 1.6 сек
+    setTimeout(() => {
+      document.getElementById("splash").classList.add("hide");
+    }, 1600);
+
+    // Аватарка из Telegram (если нет фото — инициалы)
     const user = tg?.initDataUnsafe?.user;
-    if (user?.first_name) {
+    const avatarEl = document.getElementById("avatar");
+    if (user?.photo_url) {
+      const img = document.createElement("img");
+      img.src = user.photo_url;
+      img.alt = "avatar";
+      avatarEl.innerHTML = "";
+      avatarEl.appendChild(img);
+    } else if (user?.first_name) {
       const f = user.first_name[0] || "";
       const l = user.last_name?.[0] || "";
-      document.getElementById("avatar").childNodes[0].textContent = (f + l).toUpperCase();
+      avatarEl.textContent = (f + l).toUpperCase();
     }
+
+    // Переключение вкладок
+    const switchTab = (name, btn) => {
+      document.querySelectorAll(".tab-page").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
+    };
 
     const pool = ["Common TopUpGo", "Rare TopUpGo", "Epic TopUpGo", "Legendary TopUpGo"];
     let s = JSON.parse(localStorage.getItem("topupgo") || '{"bal":100,"last":0,"done":false,"inv":[]}');
@@ -286,17 +449,8 @@
       document.getElementById("bal").textContent = s.bal;
       document.getElementById("daily").disabled = Date.now() - s.last < 86400000;
       document.getElementById("task").disabled = s.done;
-      document.getElementById("inv").textContent = "Инвентарь: " + (s.inv.slice(-5).join(", ") || "пусто");
+      document.getElementById("inv").textContent = s.inv.length ? s.inv.slice(-5).join(", ") : "пусто";
     };
-
-    // Счётчик онлайна (на GitHub Pages без сервера нельзя видеть других юзеров)
-    // TODO: чтобы онлайн был настоящим для всех, нужен WebSocket / Supabase / Firebase
-    let onlineCount = 1;
-    const onlineEl = document.getElementById("online");
-    const updateOnline = () => {
-      onlineEl.textContent = onlineCount;
-    };
-    updateOnline();
 
     render();
   </script>
