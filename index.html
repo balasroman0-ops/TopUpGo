@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TopUpGo</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 16px; text-align: center; }
+    .card { background: #1e293b; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    button { width: 100%; padding: 12px; margin-top: 8px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font-size: 15px; cursor: pointer; }
+    button:disabled { opacity: 0.5; }
+  </style>
+</head>
+<body>
+  <h3>TopUpGo</h3>
+  <div class="card">
+    <div>Баланс: <b id="bal">100</b></div>
+    <button id="daily" onclick="daily()">Daily (+100)</button>
+  </div>
+  <div class="card">
+    <button onclick="openCase()">Кейс (50)</button>
+    <div id="res" style="margin-top:8px;"></div>
+  </div>
+  <div class="card">
+    <button id="task" onclick="task()">Задание (+50)</button>
+    <div id="inv" style="margin-top:8px;font-size:13px;"></div>
+  </div>
+  <script>
+    const tg = window.Telegram?.WebApp;
+    tg?.ready(); tg?.expand();
+    const pool = ["Common TopUpGo", "Rare TopUpGo", "Epic TopUpGo", "Legendary TopUpGo"];
+    let s = JSON.parse(localStorage.getItem("topupgo") || '{"bal":100,"last":0,"done":false,"inv":[]}');
+    const save = () => { localStorage.setItem("topupgo", JSON.stringify(s)); render(); };
+    const daily = () => { if (Date.now() - s.last < 86400000) return; s.bal += 100; s.last = Date.now(); save(); };
+    const task = () => { if (s.done) return; s.done = true; s.bal += 50; save(); };
+    const openCase = () => {
+      if (s.bal < 50) return alert("Мало монет");
+      s.bal -= 50;
+      const r = Math.random() * 100;
+      const item = r < 60 ? pool[0] : r < 88 ? pool[1] : r < 98 ? pool[2] : pool[3];
+      s.inv.push(item);
+      document.getElementById("res").textContent = "Выпало: " + item;
+      save();
+    };
+    const render = () => {
+      document.getElementById("bal").textContent = s.bal;
+      document.getElementById("daily").disabled = Date.now() - s.last < 86400000;
+      document.getElementById("task").disabled = s.done;
+      document.getElementById("inv").textContent = "Инвентарь: " + (s.inv.slice(-5).join(", ") || "пусто");
+    };
+    render();
+  </script>
+</body>
+</html>
