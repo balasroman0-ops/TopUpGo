@@ -4,7 +4,7 @@ from aiogram.filters import CommandStart
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
 
 TOKEN = "9132474012:AAFypa0GtPO_vsuvhvTM4SHbdKwVz6tsaPU"
-MINI_APP_URL = "https://balasroman0-ops.github.io/TopUpGo/?v=5"
+MINI_APP_URL = "https://balasroman0-ops.github.io/TopUpGo/?v=6"
 
 dp = Dispatcher()
 
@@ -13,11 +13,11 @@ dp = Dispatcher()
 async def cmd_start(message: Message) -> None:
     kb = InlineKeyboardMarkup(
         inline_keyboard=[
-            [InlineKeyboardButton(text="Открыть TopUpGo", web_app=WebAppInfo(url=MINI_APP_URL))]
+            [InlineKeyboardButton(text="🎮 Открыть TopUpGo", web_app=WebAppInfo(url=MINI_APP_URL))]
         ]
     )
     await message.answer(
-        "Вы можете зайти в приложении благодаря кнопки возле вашей текстовой строки",
+        "👋 Привет! Нажми кнопку ниже чтобы начать игру.",
         reply_markup=kb,
     )
 
