@@ -152,8 +152,8 @@
       object-fit: cover;
     }
 
-    .tab-page { display: none; }
-    .tab-page.active { display: block; }
+    .page { display: none; }
+    .page.active { display: block; }
 
     .card {
       background: #1a2038;
@@ -169,7 +169,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
     }
 
     .case-card {
@@ -181,9 +180,12 @@
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
-    .case-card.active {
+    .case-card:active {
+      transform: scale(0.97);
+    }
+
+    .case-card:hover {
       border-color: #7c6cff;
-      box-shadow: 0 0 22px rgba(124, 108, 255, 0.28);
     }
 
     .case-thumb {
@@ -193,14 +195,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 62px;
-    }
-
-    .case-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      font-size: 64px;
     }
 
     .case-footer {
@@ -225,7 +220,22 @@
       font-weight: 800;
     }
 
-    /* Панель кейса */
+    /* Вкладка открытого кейса */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #1a2038;
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
     .case-box {
       background: #1b2036;
       border: 1px solid rgba(148, 163, 184, 0.18);
@@ -250,17 +260,9 @@
       align-items: center;
       justify-content: center;
       font-size: 24px;
-      overflow: hidden;
       flex-shrink: 0;
     }
 
-    .case-mini-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* Несколько строк рулетки */
     .lanes-wrap {
       display: flex;
       flex-direction: column;
@@ -335,7 +337,6 @@
       white-space: nowrap;
     }
 
-    /* Кнопка открыть + мультипликаторы + турбо */
     .open-action-row {
       display: flex;
       gap: 8px;
@@ -389,104 +390,40 @@
       color: #fff;
     }
 
-    /* Что может выпасть */
-    .section-heading {
-      text-align: center;
-      font-size: 20px;
-      font-weight: 900;
-      margin: 10px 0 12px;
-    }
-
-    .drops-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .drop-card {
-      background: linear-gradient(180deg, #3c347a, #21274a);
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      border-radius: 16px;
-      padding: 10px 6px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .drop-emoji {
-      font-size: 36px;
-      line-height: 1.1;
-    }
-
-    .drop-name {
-      font-size: 11px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .drop-meta {
-      font-size: 11px;
-      font-weight: 800;
-      color: #fde047;
-    }
-
-    .drop-chance {
-      font-size: 10px;
-      color: #93c5fd;
-      font-weight: 700;
-    }
-
-    /* Оверлей добычи поверх всего */
-    .overlay-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 18, 0.84);
-      backdrop-filter: blur(8px);
+    /* Блок добычи внутри вкладки кейса */
+    .loot-section {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1200;
-    }
-
-    .overlay-backdrop.open {
-      display: flex;
-    }
-
-    .loot-frame {
-      width: 100%;
-      max-width: 410px;
-      max-height: 86vh;
-      overflow-y: auto;
       background: #171c32;
       border: 1px solid rgba(167, 139, 250, 0.45);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .loot-section.active {
+      display: block;
     }
 
     .loot-title {
       text-align: center;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 900;
       margin-bottom: 4px;
     }
 
     .loot-total {
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
       color: #fde047;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .loot-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .loot-row {
@@ -503,11 +440,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .loot-actions {
-      display: flex;
-      gap: 6px;
     }
 
     .btn-sell {
@@ -535,27 +467,63 @@
 
     .btn-sell-all {
       border: 0;
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 11px;
       background: linear-gradient(135deg, #f59e0b, #ef4444);
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       cursor: pointer;
     }
 
-    .btn-keep {
+    .btn-sell-all:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-hide-loot {
       border: 0;
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 11px;
       background: #2b3461;
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    /* Профиль и инвентарь в стиле скриншота */
+    /* Что может выпасть */
+    .section-heading {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      margin: 10px 0 12px;
+    }
+
+    .drops-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .drop-card {
+      background: linear-gradient(180deg, #3c347a, #21274a);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .drop-emoji { font-size: 36px; line-height: 1.1; }
+    .drop-name { font-size: 11px; font-weight: 800; line-height: 1.2; }
+    .drop-meta { font-size: 11px; font-weight: 800; color: #fde047; }
+    .drop-chance { font-size: 10px; color: #93c5fd; font-weight: 700; }
+
+    /* Профиль (вкладка) */
     .profile-card {
       background: #1a2038;
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -567,15 +535,8 @@
     .profile-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .profile-user {
-      display: flex;
-      align-items: center;
       gap: 12px;
+      margin-bottom: 14px;
     }
 
     .profile-avatar-big {
@@ -590,23 +551,13 @@
       font-weight: 900;
       overflow: hidden;
       border: 2px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
     }
 
     .profile-avatar-big img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-
-    .close-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 0;
-      background: #273054;
-      color: #fff;
-      font-size: 16px;
-      cursor: pointer;
     }
 
     .profile-balance-box {
@@ -729,21 +680,23 @@
     <div class="header-right">
       <div class="balance-pill"><span>⭐</span><span id="bal">100</span></div>
       <button class="donate-btn" onclick="donate()">Пожертвовать</button>
-      <div class="avatar" id="avatar" onclick="openProfileOverlay()">PM</div>
+      <div class="avatar" id="avatar" onclick="switchTab('profile')">PM</div>
     </div>
   </header>
 
   <main>
-    <section class="tab-page active" id="tab-games">
+    <!-- Вкладка Игры -->
+    <section class="page active" id="page-games">
       <div class="card">
         <div style="font-weight:800;">Раздел «Игры»</div>
         <div style="margin-top:8px;font-size:13px;color:#94a3b8;">Скоро здесь появятся мини-игры TopUpGo :)</div>
       </div>
     </section>
 
-    <section class="tab-page" id="tab-cases">
+    <!-- Вкладка Кейсы (только 2 карточки в ряд) -->
+    <section class="page" id="page-cases">
       <div class="cases-row">
-        <div class="case-card active" id="case-free" onclick="selectCase('free')">
+        <div class="case-card" onclick="openCaseTab('free')">
           <div class="case-thumb">🎁</div>
           <div class="case-footer">
             <div class="case-title">Стартовый</div>
@@ -751,7 +704,7 @@
           </div>
         </div>
 
-        <div class="case-card" id="case-paid" onclick="selectCase('paid')">
+        <div class="case-card" onclick="openCaseTab('paid')">
           <div class="case-thumb">🌟</div>
           <div class="case-footer">
             <div class="case-title">Премиум</div>
@@ -759,6 +712,11 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Вкладка выбранного кейса -->
+    <section class="page" id="page-case-detail">
+      <button class="back-btn" onclick="switchTab('cases')">← Назад к кейсам</button>
 
       <div class="case-box">
         <div class="case-box-head">
@@ -782,53 +740,49 @@
         </div>
       </div>
 
+      <!-- Добыча внутри вкладки кейса -->
+      <div class="loot-section" id="lootSection">
+        <div class="loot-title">Ваша добыча</div>
+        <div class="loot-total" id="lootTotal">Общая стоимость: 0 ⭐</div>
+        <div class="loot-list" id="lootList"></div>
+        <div class="loot-footer">
+          <button class="btn-sell-all" id="sellAllBtn" onclick="sellAllLoot()">Продать всё</button>
+          <button class="btn-hide-loot" onclick="hideLootSection()">Скрыть</button>
+        </div>
+      </div>
+
       <div class="section-heading">Что может выпасть</div>
       <div class="drops-grid" id="dropsGrid"></div>
     </section>
 
-    <section class="tab-page" id="tab-tasks">
+    <!-- Вкладка Задания -->
+    <section class="page" id="page-tasks">
       <div class="card">
         <div style="font-weight:800;">Задания</div>
         <button class="open-main-btn" style="margin-top:12px;width:100%;" id="taskBtn" onclick="doTask()">Выполнить задание (+50 ⭐)</button>
       </div>
     </section>
 
-    <section class="tab-page" id="tab-bonuses">
+    <!-- Вкладка Бонусы -->
+    <section class="page" id="page-bonuses">
       <div class="card">
         <div style="font-weight:800;">Ежедневный бонус</div>
         <button class="open-main-btn" style="margin-top:12px;width:100%;" id="dailyBtn" onclick="doDaily()">Забрать Daily (+100 ⭐)</button>
       </div>
     </section>
-  </main>
 
-  <!-- Фрейм добычи поверх всего -->
-  <div class="overlay-backdrop" id="lootOverlay">
-    <div class="loot-frame">
-      <div class="loot-title">Ваша добыча</div>
-      <div class="loot-total" id="lootTotal">Общая стоимость: 0 ⭐</div>
-      <div class="loot-list" id="lootList"></div>
-      <div class="loot-footer">
-        <button class="btn-sell-all" id="sellAllBtn" onclick="sellAllLoot()">Продать всё</button>
-        <button class="btn-keep" onclick="closeLootOverlay()">Оставить</button>
-      </div>
-    </div>
-  </div>
+    <!-- Вкладка Профиль -->
+    <section class="page" id="page-profile">
+      <button class="back-btn" onclick="switchTab('games')">← Назад</button>
 
-  <!-- Профиль и инвентарь (без Вывести, Пополнить и уровня) -->
-  <div class="overlay-backdrop" id="profileOverlay" onclick="closeProfileOnBackdrop(event)">
-    <div class="loot-frame">
       <div class="profile-card">
         <div class="profile-top">
-          <div class="profile-user">
-            <div class="profile-avatar-big" id="profileAvatarBig">PM</div>
-            <div>
-              <div style="font-size:18px;font-weight:900;" id="profileName">Игрок</div>
-              <div style="font-size:13px;color:#94a3b8;" id="profileHandle">@player</div>
-            </div>
+          <div class="profile-avatar-big" id="profileAvatarBig">PM</div>
+          <div>
+            <div style="font-size:18px;font-weight:900;" id="profileName">Игрок</div>
+            <div style="font-size:13px;color:#94a3b8;" id="profileHandle">@player</div>
           </div>
-          <button class="close-circle" onclick="closeProfileOverlay()">✕</button>
         </div>
-
         <div class="profile-balance-box">
           <div style="font-size:13px;color:#cbd5e1;">Баланс</div>
           <div style="font-size:28px;font-weight:900;margin-top:4px;">⭐ <span id="profileBal">100</span></div>
@@ -838,25 +792,25 @@
       <div class="promo-card">
         <div style="font-size:15px;font-weight:900;">🎁 Промокод</div>
         <div class="promo-row">
-          <input class="promo-input" id="promoInput" placeholder="Введите промокод (например TOPUP)" />
+          <input class="promo-input" id="promoInput" placeholder="Введите промокод (TOPUP)" />
           <button class="promo-btn" onclick="applyPromo()">Активировать</button>
         </div>
       </div>
 
       <div style="font-size:15px;font-weight:900;margin-bottom:8px;">Инвентарь</div>
       <div class="inv-grid" id="profileInvGrid"></div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <div class="bottom-nav-wrap">
     <svg class="snow-cap" viewBox="0 0 400 22" preserveAspectRatio="none">
       <path d="M0,16 Q25,4 55,11 T120,8 T190,12 T260,6 T330,11 T400,14 L400,17 Q370,19 340,17 T270,18 T190,17 T110,18 T40,17 Q15,19 0,16 Z" fill="#f8fbff" />
     </svg>
     <nav class="bottom-nav">
-      <button class="nav-btn active" onclick="switchTab('games', this)">Игры</button>
-      <button class="nav-btn" onclick="switchTab('cases', this)">Кейсы</button>
-      <button class="nav-btn" onclick="switchTab('tasks', this)">Задания</button>
-      <button class="nav-btn" onclick="switchTab('bonuses', this)">Бонусы</button>
+      <button class="nav-btn active" data-nav="games" onclick="switchTab('games')">Игры</button>
+      <button class="nav-btn" data-nav="cases" onclick="switchTab('cases')">Кейсы</button>
+      <button class="nav-btn" data-nav="tasks" onclick="switchTab('tasks')">Задания</button>
+      <button class="nav-btn" data-nav="bonuses" onclick="switchTab('bonuses')">Бонусы</button>
     </nav>
   </div>
 
@@ -865,7 +819,7 @@
     tg?.ready();
     tg?.expand();
 
-    setTimeout(() => document.getElementById("splash").classList.add("hide"), 1400);
+    setTimeout(() => document.getElementById("splash").classList.add("hide"), 1300);
 
     const GIFTS = {
       heart: { name: "Сердечко", emoji: "💝", sell: 5 },
@@ -899,7 +853,7 @@
           { id: "rose", name: "Розочка", emoji: "🌹", chance: 16, giftKey: "rose", sell: 25 },
           { id: "s1", name: "1 звезда", emoji: "⭐", chance: 14, stars: 1, sell: 1 },
           { id: "s2", name: "2 звезды", emoji: "⭐", chance: 11, stars: 2, sell: 2 },
-          { id: "s3", name: "3 звезды", emoji: "⭐", chance: 8, stars: 3, sell: 3 },
+          { id: "s3", name: "3 звезды", emoji: "⭐", chance: 9, stars: 3, sell: 3 },
           { id: "s5", name: "5 звёзд", emoji: "🌟", chance: 5, stars: 5, sell: 5 }
         ]
       }
@@ -910,8 +864,7 @@
       if (user?.photo_url) {
         el.innerHTML = `<img src="${user.photo_url}" alt="avatar" />`;
       } else if (user?.first_name) {
-        const initials = ((user.first_name[0] || "") + (user.last_name?.[0] || "")).toUpperCase() || "TG";
-        el.textContent = initials;
+        el.textContent = ((user.first_name[0] || "") + (user.last_name?.[0] || "")).toUpperCase() || "TG";
       }
     };
     fillAvatar(document.getElementById("avatar"));
@@ -921,7 +874,7 @@
       document.getElementById("profileHandle").textContent = user.username ? "@" + user.username : "ID: " + user.id;
     }
 
-    let s = JSON.parse(localStorage.getItem("topupgo_v4") || '{"bal":100,"last":0,"done":false,"gifts":{},"promoUsed":false}');
+    let s = JSON.parse(localStorage.getItem("topupgo_v5") || '{"bal":100,"last":0,"done":false,"gifts":{},"promoUsed":false}');
     if (!s.gifts) s.gifts = {};
 
     let selectedCase = "free";
@@ -931,15 +884,28 @@
     let currentLoot = [];
 
     const save = () => {
-      localStorage.setItem("topupgo_v4", JSON.stringify(s));
+      localStorage.setItem("topupgo_v5", JSON.stringify(s));
       renderAll();
     };
 
-    const switchTab = (tab, btn) => {
-      document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("tab-" + tab).classList.add("active");
-      btn.classList.add("active");
+    const switchTab = (tab) => {
+      if (spinning) return;
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + tab).classList.add("active");
+
+      const navKey = tab === "case-detail" ? "cases" : tab;
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.nav === navKey);
+      });
+      renderAll();
+    };
+
+    const openCaseTab = (key) => {
+      selectedCase = key;
+      hideLootSection();
+      switchTab("case-detail");
+      buildLanes();
+      renderAll();
     };
 
     const donate = () => alert("Раздел «Пожертвовать» пока в разработке :)");
@@ -993,15 +959,6 @@
       }
     };
 
-    const selectCase = (key) => {
-      if (spinning) return;
-      selectedCase = key;
-      document.getElementById("case-free").classList.toggle("active", key === "free");
-      document.getElementById("case-paid").classList.toggle("active", key === "paid");
-      buildLanes();
-      renderAll();
-    };
-
     const setMult = (val, btn) => {
       if (spinning) return;
       mult = val;
@@ -1035,6 +992,7 @@
         return;
       }
 
+      hideLootSection();
       spinning = true;
       s.bal -= totalPrice;
       save();
@@ -1074,7 +1032,6 @@
           sold: false
         }));
 
-        // Сразу зачисляем звёзды и подарки в инвентарь
         currentLoot.forEach(item => {
           if (item.giftKey) {
             s.gifts[item.giftKey] = (s.gifts[item.giftKey] || 0) + 1;
@@ -1086,17 +1043,13 @@
 
         spinning = false;
         renderAll();
-        openLootOverlay();
+        renderLootSection();
+        document.getElementById("lootSection").classList.add("active");
       }, duration + 120);
     };
 
-    const openLootOverlay = () => {
-      renderLootOverlay();
-      document.getElementById("lootOverlay").classList.add("open");
-    };
-
-    const closeLootOverlay = () => {
-      document.getElementById("lootOverlay").classList.remove("open");
+    const hideLootSection = () => {
+      document.getElementById("lootSection").classList.remove("active");
     };
 
     const sellLootItem = (uid) => {
@@ -1113,7 +1066,7 @@
       }
       item.sold = true;
       save();
-      renderLootOverlay();
+      renderLootSection();
     };
 
     const sellAllLoot = () => {
@@ -1122,7 +1075,7 @@
       });
     };
 
-    const renderLootOverlay = () => {
+    const renderLootSection = () => {
       const list = document.getElementById("lootList");
       const unsoldTotal = currentLoot.filter(x => !x.sold).reduce((sum, x) => sum + x.sell, 0);
       document.getElementById("lootTotal").textContent = `Общая стоимость: ${unsoldTotal} ⭐`;
@@ -1137,9 +1090,7 @@
               <div style="font-size:12px;color:#fde047;">${item.sold ? "Продано" : `Цена: ${item.sell} ⭐`}</div>
             </div>
           </div>
-          <div class="loot-actions">
-            <button class="btn-sell" ${item.sold ? "disabled" : ""} onclick="sellLootItem('${item.uid}')">Продать</button>
-          </div>
+          <button class="btn-sell" ${item.sold ? "disabled" : ""} onclick="sellLootItem('${item.uid}')">Продать</button>
         </div>
       `).join("");
     };
@@ -1151,19 +1102,6 @@
       if (s.gifts[key] === 0) delete s.gifts[key];
       s.bal += g.sell;
       save();
-    };
-
-    const openProfileOverlay = () => {
-      renderAll();
-      document.getElementById("profileOverlay").classList.add("open");
-    };
-
-    const closeProfileOverlay = () => {
-      document.getElementById("profileOverlay").classList.remove("open");
-    };
-
-    const closeProfileOnBackdrop = (e) => {
-      if (e.target.id === "profileOverlay") closeProfileOverlay();
     };
 
     const renderAll = () => {
@@ -1207,7 +1145,6 @@
       }
     };
 
-    buildLanes();
     renderAll();
   </script>
 </body>
