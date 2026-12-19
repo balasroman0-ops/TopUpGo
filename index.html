@@ -32,33 +32,46 @@
     .page.active { display: block; animation: fadeIn 0.3s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .card { background: #1a2038; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 18px; padding: 16px; margin-bottom: 12px; text-align: center; }
-    .cases-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .collections-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding: 0 4px; }
+    .collections-title { font-size: 20px; font-weight: 900; }
+    .sort-btn { border: 1px solid rgba(148, 163, 184, 0.25); background: #1a2038; color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 900; cursor: pointer; }
+    .collection-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 12px; scrollbar-width: none; }
+    .collection-tabs::-webkit-scrollbar { display: none; }
+    .collection-tab { flex-shrink: 0; padding: 10px 16px; background: #1a2038; border: 2px solid rgba(148, 163, 184, 0.16); border-radius: 16px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
+    .collection-tab.active { background: linear-gradient(135deg, #6f63ff, #8a5cf6); border-color: #9f96ff; }
+    .collection-tab:active { transform: scale(0.95); }
+    .collection-tab-icon { font-size: 20px; }
+    .collection-tab-name { font-size: 13px; font-weight: 900; white-space: nowrap; }
+    .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .case-card { background: #1b2036; border: 2px solid rgba(148, 163, 184, 0.16); border-radius: 24px; overflow: hidden; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
     .case-card:active { transform: scale(0.96); }
     .case-card:hover { border-color: #7c6cff; box-shadow: 0 8px 24px rgba(124, 108, 255, 0.2); }
     .case-thumb { width: 100%; aspect-ratio: 1 / 1; background: radial-gradient(circle at 50% 40%, #2f3863, #141829); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .case-thumb-img { width: 70%; height: 70%; object-fit: contain; z-index: 2; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)); animation: float 3s ease-in-out infinite; }
     .sticker-bg-shape { position: absolute; width: 140%; height: 140%; background: conic-gradient(from 180deg at 50% 50%, rgba(111, 99, 255, 0.25), transparent, rgba(34, 211, 238, 0.25)); border-radius: 50%; filter: blur(24px); animation: spin 12s linear infinite; }
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .sticker-emoji { font-size: 76px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)); animation: float 3s ease-in-out infinite; z-index: 2; line-height: 1; }
     @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
     .sticker-text { font-size: 16px; font-weight: 900; color: rgba(255,255,255,0.9); margin-top: 8px; text-transform: uppercase; letter-spacing: 2px; z-index: 2; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
     .case-footer { padding: 12px 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .case-title { font-size: 15px; font-weight: 900; }
+    .case-title { font-size: 14px; font-weight: 900; text-align: center; }
     .case-price-pill { background: #6f63ff; color: #fff; border-radius: 999px; padding: 5px 16px; font-size: 13px; font-weight: 900; box-shadow: 0 4px 12px rgba(111, 99, 255, 0.3); }
     .case-price-pill.locked { background: linear-gradient(135deg, #f59e0b, #ef4444); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
     .back-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(148, 163, 184, 0.25); background: #1a2038; color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 900; cursor: pointer; margin-bottom: 10px; }
     .case-box { background: #1b2036; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 22px; padding: 14px; margin-bottom: 14px; }
     .case-box-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .case-mini-icon { width: 40px; height: 40px; border-radius: 12px; background: #273054; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+    .case-mini-icon { width: 40px; height: 40px; border-radius: 12px; background: #273054; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; overflow: hidden; }
+    .case-mini-icon img { width: 100%; height: 100%; object-fit: contain; }
     .lanes-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
     .lane-box { position: relative; height: 82px; background: #111526; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 16px; overflow: hidden; }
     .lane-pointer-top, .lane-pointer-bottom { position: absolute; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; z-index: 5; pointer-events: none; }
     .lane-pointer-top { top: 2px; border-top: 8px solid #facc15; }
     .lane-pointer-bottom { bottom: 2px; border-bottom: 8px solid #facc15; }
     .lane-track { display: flex; align-items: center; height: 100%; gap: 8px; padding: 0 10px; will-change: transform; }
-    .lane-item { min-width: 74px; height: 64px; border-radius: 14px; background: linear-gradient(180deg, #2b3461, #1b213d); border: 1px solid rgba(167, 139, 250, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex-shrink: 0; }
+    .lane-item { min-width: 74px; height: 64px; border-radius: 14px; background: linear-gradient(180deg, #2b3461, #1b213d); border: 1px solid rgba(167, 139, 250, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex-shrink: 0; overflow: hidden; padding: 4px; }
+    .lane-item img { width: 34px; height: 34px; object-fit: contain; }
     .lane-emoji { font-size: 28px; line-height: 1; }
-    .lane-label { font-size: 10px; font-weight: 800; color: #cbd5e1; white-space: nowrap; }
+    .lane-label { font-size: 9px; font-weight: 800; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68px; }
     .open-action-row { display: flex; gap: 8px; margin-bottom: 10px; }
     .open-main-btn { flex: 1; height: 48px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #6f63ff, #8a5cf6); color: #fff; font-size: 15px; font-weight: 900; cursor: pointer; transition: opacity 0.2s; }
     .open-main-btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -75,6 +88,7 @@
     .loot-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
     .loot-row { display: flex; align-items: center; justify-content: space-between; background: #222947; border-radius: 14px; padding: 10px 12px; gap: 10px; }
     .loot-left { display: flex; align-items: center; gap: 10px; }
+    .loot-img { width: 48px; height: 48px; border-radius: 10px; object-fit: contain; background: #111526; }
     .btn-sell { border: 0; border-radius: 10px; padding: 7px 10px; background: linear-gradient(135deg, #f59e0b, #eab308); color: #0f172a; font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap; }
     .btn-sell:disabled { opacity: 0.4; cursor: not-allowed; }
     .loot-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -83,7 +97,8 @@
     .btn-keep { border: 0; border-radius: 14px; padding: 12px; background: #2b3461; color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; }
     .section-heading { text-align: center; font-size: 20px; font-weight: 900; margin: 10px 0 12px; }
     .drops-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .drop-card { background: linear-gradient(180deg, #3c347a, #21274a); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 16px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .drop-card { background: linear-gradient(180deg, #3c347a, #21274a); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 16px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; overflow: hidden; }
+    .drop-img { width: 64px; height: 64px; object-fit: contain; }
     .drop-emoji { font-size: 36px; line-height: 1.1; }
     .drop-name { font-size: 11px; font-weight: 900; line-height: 1.2; }
     .drop-meta { font-size: 11px; font-weight: 900; color: #fde047; }
@@ -101,7 +116,8 @@
     .inv-sell-all-btn { border: 0; border-radius: 999px; padding: 7px 14px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap; }
     .inv-sell-all-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .inv-card { background: linear-gradient(180deg, #3c347a, #1d2342); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 16px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; }
+    .inv-card { background: linear-gradient(180deg, #3c347a, #1d2342); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 16px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; overflow: hidden; }
+    .inv-card img { width: 56px; height: 56px; object-fit: contain; }
     .bottom-nav-wrap { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: calc(100% - 24px); max-width: 420px; z-index: 100; }
     .snow-cap { position: absolute; top: -15px; left: 24px; right: 24px; height: 20px; pointer-events: none; z-index: 2; }
     .bottom-nav { position: relative; display: flex; background: rgba(38, 43, 74, 0.96); border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 999px; padding: 5px; backdrop-filter: blur(8px); }
@@ -160,7 +176,12 @@
     </section>
 
     <section class="page" id="page-cases">
-      <div class="cases-row" id="casesList"></div>
+      <div class="collections-header">
+        <div class="collections-title">Кейсы</div>
+        <button class="sort-btn" id="sortBtn" onclick="toggleSort()">🔤 По названию</button>
+      </div>
+      <div class="collection-tabs" id="collectionTabs"></div>
+      <div class="cases-grid" id="casesGrid"></div>
     </section>
 
     <section class="page" id="page-case-detail">
@@ -168,7 +189,7 @@
       <div class="case-box">
         <div class="case-box-head">
           <div class="case-mini-icon" id="caseMiniIcon">🎁</div>
-          <div style="font-size:18px;font-weight:900;" id="caseBoxTitle">Ежедневный</div>
+          <div style="font-size:18px;font-weight:900;" id="caseBoxTitle">Кейс</div>
         </div>
         <div class="lanes-wrap" id="lanesWrap"></div>
         <div class="open-action-row">
@@ -297,39 +318,80 @@
     tg?.expand();
     setTimeout(() => document.getElementById("splash").classList.add("hide"), 1300);
 
-    const GIFTS = {
-      heart: { name: "Сердечко", emoji: "💝", sell: 5 },
-      bear: { name: "Мишка", emoji: "🧸", sell: 10 },
-      gift: { name: "Подарок", emoji: "🎁", sell: 25 },
-      rose: { name: "Розочка", emoji: "🌹", sell: 25 }
+    // ===== КОЛЛЕКЦИОННЫЕ NFT (Telegram Market) =====
+    // img = путь к файлу в assets/nft/. Если файла нет — покажется emoji.
+    const NFT = {
+      icecream: { name: "Мороженое", emoji: "🍦", img: "assets/nft/icecream.png", sell: 35 },
+      dog:      { name: "Пёс в кепке", emoji: "🐶", img: "assets/nft/dog.png", sell: 39 },
+      statue:   { name: "Статуя Свободы", emoji: "🗽", img: "assets/nft/statue.png", sell: 37 },
+      noodles:  { name: "Лапша", emoji: "🍜", img: "assets/nft/noodles.png", sell: 35 },
+      mask:     { name: "Маска", emoji: "🎭", img: "assets/nft/mask.png", sell: 50 },
+      lollipop: { name: "Леденец", emoji: "🍭", img: "assets/nft/lollipop.png", sell: 35 },
+      sock:     { name: "Носок", emoji: "🧦", img: "assets/nft/sock.png", sell: 35 },
+      backpack: { name: "Рюкзак", emoji: "🎒", img: "assets/nft/backpack.png", sell: 35 },
+      lofs:     { name: "LOFS", emoji: "🧊", img: "assets/nft/lofs.png", sell: 35 },
+      poop:     { name: "Смешарик", emoji: "💩", img: "assets/nft/poop.png", sell: 35 },
+      olives:   { name: "Оливки", emoji: "🫒", img: "assets/nft/olives.png", sell: 40 },
+      donut:    { name: "Пончик", emoji: "🍩", img: "assets/nft/donut.png", sell: 35 }
     };
 
-    const CASES = {
-      free: {
-        name: "Ежедневный", icon: "🎁", iconLocked: "⏰", price: 0, daily: true,
-        drops: [
-          { id: "heart", name: "Сердечко", emoji: "💝", chance: 25, giftKey: "heart", sell: 5 },
-          { id: "bear", name: "Мишка", emoji: "🧸", chance: 20, giftKey: "bear", sell: 10 },
-          { id: "s1", name: "1 звезда", emoji: "⭐", chance: 22, stars: 1, sell: 1 },
-          { id: "s2", name: "2 звезды", emoji: "⭐", chance: 15, stars: 2, sell: 2 },
-          { id: "s3", name: "3 звезды", emoji: "⭐", chance: 10, stars: 3, sell: 3 },
-          { id: "s5", name: "5 звёзд", emoji: "🌟", chance: 8, stars: 5, sell: 5 }
+    const star = (n) => ({ id: "s"+n, name: n+" ⭐", emoji: "⭐", stars: n, sell: n });
+
+    // ===== КОЛЛЕКЦИИ КЕЙСОВ =====
+    const COLLECTIONS = [
+      {
+        id: "sweet", name: "Сладости", icon: "🍭",
+        cases: [
+          { id: "c_sweet1", name: "Мороженое", icon: "🍦", price: 10,
+            drops: [ NFT.icecream, NFT.donut, NFT.lollipop, star(1), star(2), star(3) ] },
+          { id: "c_sweet2", name: "Сладкий сет", icon: "🍩", price: 18,
+            drops: [ NFT.donut, NFT.lollipop, NFT.icecream, NFT.noodles, star(2), star(5) ] }
         ]
       },
-      paid: {
-        name: "Премиум", icon: "💎", price: 5, daily: false,
-        drops: [
-          { id: "heart", name: "Сердечко", emoji: "💝", chance: 15, giftKey: "heart", sell: 5 },
-          { id: "bear", name: "Мишка", emoji: "🧸", chance: 14, giftKey: "bear", sell: 10 },
-          { id: "gift", name: "Подарок", emoji: "🎁", chance: 16, giftKey: "gift", sell: 25 },
-          { id: "rose", name: "Розочка", emoji: "🌹", chance: 16, giftKey: "rose", sell: 25 },
-          { id: "s1", name: "1 звезда", emoji: "⭐", chance: 14, stars: 1, sell: 1 },
-          { id: "s2", name: "2 звезды", emoji: "⭐", chance: 11, stars: 2, sell: 2 },
-          { id: "s3", name: "3 звезды", emoji: "⭐", chance: 9, stars: 3, sell: 3 },
-          { id: "s5", name: "5 звёзд", emoji: "🌟", chance: 5, stars: 5, sell: 5 }
+      {
+        id: "street", name: "Улица", icon: "🧢",
+        cases: [
+          { id: "c_street1", name: "Пёс в кепке", icon: "🐶", price: 12,
+            drops: [ NFT.dog, NFT.backpack, NFT.sock, star(1), star(3), star(4) ] },
+          { id: "c_street2", name: "Рюкзак", icon: "🎒", price: 15,
+            drops: [ NFT.backpack, NFT.dog, NFT.lofs, star(2), star(5), star(6) ] }
+        ]
+      },
+      {
+        id: "city", name: "Город", icon: "🗽",
+        cases: [
+          { id: "c_city1", name: "Свобода", icon: "🗽", price: 20,
+            drops: [ NFT.statue, NFT.mask, NFT.lofs, star(3), star(6), star(8) ] },
+          { id: "c_city2", name: "Маскарад", icon: "🎭", price: 25,
+            drops: [ NFT.mask, NFT.statue, NFT.olives, star(4), star(8), star(10) ] }
+        ]
+      },
+      {
+        id: "food", name: "Еда", icon: "🍜",
+        cases: [
+          { id: "c_food1", name: "Лапша", icon: "🍜", price: 14,
+            drops: [ NFT.noodles, NFT.olives, NFT.icecream, star(2), star(4), star(5) ] },
+          { id: "c_food2", name: "Оливки", icon: "🫒", price: 17,
+            drops: [ NFT.olives, NFT.noodles, NFT.donut, star(3), star(5), star(7) ] }
+        ]
+      },
+      {
+        id: "fun", name: "Приколы", icon: "💩",
+        cases: [
+          { id: "c_fun1", name: "Смешарик", icon: "💩", price: 8,
+            drops: [ NFT.poop, NFT.sock, NFT.lollipop, star(1), star(2), star(3) ] },
+          { id: "c_fun2", name: "LOFS", icon: "🧊", price: 22,
+            drops: [ NFT.lofs, NFT.poop, NFT.mask, star(3), star(7), star(9) ] }
+        ]
+      },
+      {
+        id: "winter", name: "Зима", icon: "❄️",
+        cases: [
+          { id: "c_winter1", name: "Носок", icon: "🧦", price: 11,
+            drops: [ NFT.sock, NFT.lofs, NFT.icecream, star(1), star(3), star(4) ] }
         ]
       }
-    };
+    ];
 
     const TASKS = [
       { id: "news", name: "Подпишись на новости", icon: "📰", reward: 2, link: "https://t.me/TopUpGoQ" },
@@ -349,17 +411,18 @@
       document.getElementById("profileHandle").textContent = user.username ? "@" + user.username : "ID: " + user.id;
     }
 
-    const FREE_CASE_COOLDOWN = 24 * 60 * 60 * 1000;
-
-    let s = JSON.parse(localStorage.getItem("topupgo_v10") || '{"bal":100,"last":0,"done":false,"gifts":{},"promoUsed":false,"lastFreeCase":0,"tasks":{}}');
+    let s = JSON.parse(localStorage.getItem("topupgo_v12") || '{"bal":100,"last":0,"gifts":{},"promoUsed":false,"tasks":{}}');
     if (!s.gifts) s.gifts = {};
     if (!s.tasks) s.tasks = {};
 
-    let selectedCase = "free", mult = 1, turbo = false, spinning = false, currentLoot = [];
+    let selectedCase = null, selectedCollection = "sweet", mult = 1, turbo = false, spinning = false, currentLoot = [], sortByName = false;
 
-    const save = () => {
-      localStorage.setItem("topupgo_v10", JSON.stringify(s));
-      renderAll();
+    const save = () => { localStorage.setItem("topupgo_v12", JSON.stringify(s)); renderAll(); };
+
+    // Хелпер: картинка с fallback на emoji
+    const nftImg = (d, cls) => {
+      if (d.img) return `<img src="${d.img}" class="${cls}" onerror="this.outerHTML='<span class=drop-emoji>${d.emoji}</span>'" />`;
+      return `<span class="${cls}" style="font-size:36px;">${d.emoji}</span>`;
     };
 
     const switchTab = (tab) => {
@@ -371,7 +434,12 @@
       renderAll();
     };
 
-    const openCaseTab = (key) => { selectedCase = key; switchTab("case-detail"); buildLanes(); renderAll(); };
+    const openCaseTab = (caseId) => {
+      for (const col of COLLECTIONS) {
+        const c = col.cases.find(x => x.id === caseId);
+        if (c) { selectedCase = c; selectedCollection = col.id; switchTab("case-detail"); buildLanes(); renderAll(); return; }
+      }
+    };
 
     const donate = () => { tg?.openTelegramLink('https://t.me/higrc'); };
 
@@ -386,17 +454,11 @@
       if (!task) return;
       if (s.tasks[taskId] === 'done' || s.tasks[taskId] === 'pending') return;
       tg?.openTelegramLink(task.link);
-      s.tasks[taskId] = 'pending';
-      save();
-      renderTasks();
+      s.tasks[taskId] = 'pending'; save(); renderTasks();
       setTimeout(() => {
         if (s.tasks[taskId] !== 'pending') return;
-        s.tasks[taskId] = 'done';
-        s.bal += task.reward;
-        playSound('win');
-        save();
-        renderTasks();
-        tg?.showPopup({ title: '✅ Готово!', message: `Задание «${task.name}» выполнено!\nНачислено +${task.reward} ⭐`, buttons: [{ type: 'ok' }] });
+        s.tasks[taskId] = 'done'; s.bal += task.reward; playSound('win'); save(); renderTasks();
+        tg?.showPopup({ title: '✅ Готово!', message: `+${task.reward} ⭐`, buttons: [{ type: 'ok' }] });
       }, 3000);
     };
 
@@ -406,29 +468,24 @@
       document.getElementById("tasksProgressTotal").textContent = `${doneCount}/${TASKS.length}`;
       list.innerHTML = TASKS.map(task => {
         const status = s.tasks[task.id] || 'todo';
-        const isDone = status === 'done';
-        const isPending = status === 'pending';
+        const isDone = status === 'done', isPending = status === 'pending';
         const cls = isDone ? 'done' : (isPending ? 'pending' : '');
         const countText = isDone ? '1/1' : (isPending ? '...' : '0/1');
         const arrowText = isDone ? '<span class="task-check">✓</span>' : '<span class="task-arrow">›</span>';
         const iconContent = isDone ? '✅' : (isPending ? '⏳' : task.icon);
         const barWidth = isDone ? 100 : (isPending ? 50 : 0);
         const clickable = !isDone && !isPending;
-        return `
-          <div class="task-card ${cls}" ${clickable ? `onclick="doTaskClick('${task.id}')"` : ''}>
-            <div class="task-icon">${iconContent}</div>
-            <div class="task-body">
-              <div class="task-name">${task.name} ${arrowText}</div>
-              <div class="task-progress-row">
-                <div class="task-bar"><div class="task-bar-fill" style="width:${barWidth}%"></div></div>
-                <div class="task-count">${countText}</div>
-              </div>
-            </div>
-            <div class="task-reward">
-              <span class="task-reward-star">⭐</span><span>${task.reward}</span>
+        return `<div class="task-card ${cls}" ${clickable ? `onclick="doTaskClick('${task.id}')"` : ''}>
+          <div class="task-icon">${iconContent}</div>
+          <div class="task-body">
+            <div class="task-name">${task.name} ${arrowText}</div>
+            <div class="task-progress-row">
+              <div class="task-bar"><div class="task-bar-fill" style="width:${barWidth}%"></div></div>
+              <div class="task-count">${countText}</div>
             </div>
           </div>
-        `;
+          <div class="task-reward"><span class="task-reward-star">⭐</span><span>${task.reward}</span></div>
+        </div>`;
       }).join("");
     };
 
@@ -442,53 +499,45 @@
       }
     };
 
-    const getFreeCaseStatus = () => {
-      const timeSince = Date.now() - (s.lastFreeCase || 0);
-      const locked = timeSince < FREE_CASE_COOLDOWN;
-      const remaining = locked ? FREE_CASE_COOLDOWN - timeSince : 0;
-      const hours = Math.floor(remaining / 3600000);
-      const minutes = Math.floor((remaining % 3600000) / 60000);
-      const seconds = Math.floor((remaining % 60000) / 1000);
-      return { locked, remaining, hours, minutes, seconds };
+    const toggleSort = () => {
+      sortByName = !sortByName;
+      document.getElementById("sortBtn").textContent = sortByName ? "🔤 По названию ✓" : "🔤 По названию";
+      renderCasesGrid();
     };
 
-    const formatTime = (h, m, sec) => `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+    const renderCollectionTabs = () => {
+      document.getElementById("collectionTabs").innerHTML = COLLECTIONS.map(col => `
+        <div class="collection-tab ${col.id === selectedCollection ? 'active' : ''}" onclick="selectCollection('${col.id}')">
+          <span class="collection-tab-icon">${col.icon}</span>
+          <span class="collection-tab-name">${col.name}</span>
+        </div>
+      `).join("");
+    };
 
-    const renderCasesList = () => {
-      const freeStatus = getFreeCaseStatus();
-      const freeIcon = freeStatus.locked ? '⏰' : '🎁';
-      const freeText = freeStatus.locked ? 'LOCKED' : 'FREE';
-      const freePriceText = freeStatus.locked ? `${freeStatus.hours}ч ${freeStatus.minutes}м` : '0 ⭐';
-      const freePriceClass = freeStatus.locked ? 'case-price-pill locked' : 'case-price-pill';
+    const selectCollection = (colId) => { selectedCollection = colId; renderCollectionTabs(); renderCasesGrid(); };
 
-      document.getElementById("casesList").innerHTML = `
-        <div class="case-card" onclick="openCaseTab('free')">
+    const renderCasesGrid = () => {
+      const col = COLLECTIONS.find(c => c.id === selectedCollection);
+      if (!col) return;
+      let cases = [...col.cases];
+      if (sortByName) cases.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+      document.getElementById("casesGrid").innerHTML = cases.map(c => `
+        <div class="case-card" onclick="openCaseTab('${c.id}')">
           <div class="case-thumb">
-            <div class="sticker-bg-shape" style="${freeStatus.locked ? 'background: conic-gradient(from 180deg at 50% 50%, rgba(245, 158, 11, 0.25), transparent, rgba(239, 68, 68, 0.25));' : ''}"></div>
-            <div class="sticker-emoji">${freeIcon}</div>
-            <div class="sticker-text">${freeText}</div>
+            <div class="sticker-bg-shape"></div>
+            ${c.iconImg ? `<img src="${c.iconImg}" class="case-thumb-img" onerror="this.outerHTML='<div class=sticker-emoji>${c.icon}</div>'" />` : `<div class="sticker-emoji">${c.icon}</div>`}
+            <div class="sticker-text">${c.name}</div>
           </div>
           <div class="case-footer">
-            <div class="case-title">Ежедневный</div>
-            <div class="${freePriceClass}">${freePriceText}</div>
+            <div class="case-title">${c.name}</div>
+            <div class="case-price-pill">${c.price} ⭐</div>
           </div>
         </div>
-        <div class="case-card" onclick="openCaseTab('paid')">
-          <div class="case-thumb">
-            <div class="sticker-bg-shape" style="background: conic-gradient(from 180deg at 50% 50%, rgba(250, 204, 21, 0.25), transparent, rgba(239, 68, 68, 0.25));"></div>
-            <div class="sticker-emoji">💎</div>
-            <div class="sticker-text">PREMIUM</div>
-          </div>
-          <div class="case-footer">
-            <div class="case-title">Премиум</div>
-            <div class="case-price-pill">5 ⭐</div>
-          </div>
-        </div>
-      `;
+      `).join("");
     };
 
     const buildLanes = () => {
-      const c = CASES[selectedCase];
+      if (!selectedCase) return;
       const wrap = document.getElementById("lanesWrap");
       wrap.innerHTML = "";
       for (let i = 0; i < mult; i++) {
@@ -498,8 +547,8 @@
         wrap.appendChild(lane);
         const track = lane.querySelector(".lane-track");
         track.innerHTML = Array.from({ length: 14 }, () => {
-          const d = c.drops[Math.floor(Math.random() * c.drops.length)];
-          return `<div class="lane-item"><div class="lane-emoji">${d.emoji}</div><div class="lane-label">${d.name}</div></div>`;
+          const d = selectedCase.drops[Math.floor(Math.random() * selectedCase.drops.length)];
+          return `<div class="lane-item">${d.img ? `<img src="${d.img}" onerror="this.outerHTML='<div class=lane-emoji>${d.emoji}</div>'" />` : `<div class="lane-emoji">${d.emoji}</div>`}<div class="lane-label">${d.name}</div></div>`;
         }).join("");
       }
     };
@@ -509,52 +558,28 @@
       mult = val;
       document.querySelectorAll(".mult-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      buildLanes();
-      renderAll();
+      buildLanes(); renderAll();
     };
 
-    const toggleTurbo = () => {
-      turbo = !turbo;
-      document.getElementById("turboBtn").classList.toggle("active", turbo);
-    };
+    const toggleTurbo = () => { turbo = !turbo; document.getElementById("turboBtn").classList.toggle("active", turbo); };
 
     const rollDrop = (drops) => {
-      const r = Math.random() * 100;
-      let acc = 0;
-      for (const d of drops) {
-        acc += d.chance;
-        if (r <= acc) return d;
-      }
+      const r = Math.random() * 100; let acc = 0;
+      for (const d of drops) { acc += d.chance || (100/drops.length); if (r <= acc) return d; }
       return drops[drops.length - 1];
     };
 
     const openCasesSimultaneously = () => {
-      if (spinning) return;
-      const c = CASES[selectedCase];
-
-      if (c.daily) {
-        const status = getFreeCaseStatus();
-        if (status.locked) {
-          tg?.showPopup({ title: '⏰ Кейс заблокирован', message: `Следующее открытие через: ${formatTime(status.hours, status.minutes, status.seconds)}`, buttons: [{ type: 'ok' }] });
-          return;
-        }
-      }
-
+      if (spinning || !selectedCase) return;
+      const c = selectedCase;
       const totalPrice = c.price * mult;
-      if (s.bal < totalPrice) {
-        tg?.showPopup({ title: 'Ошибка', message: `Недостаточно звёзд (нужно ${totalPrice} ⭐)`, buttons: [{ type: 'ok' }] });
-        return;
-      }
+      if (s.bal < totalPrice) { tg?.showPopup({ title: 'Ошибка', message: `Недостаточно звёзд (нужно ${totalPrice} ⭐)`, buttons: [{ type: 'ok' }] }); return; }
 
-      spinning = true;
-      s.bal -= totalPrice;
-      if (c.daily) s.lastFreeCase = Date.now();
-      save();
+      spinning = true; s.bal -= totalPrice; save();
 
       const winners = Array.from({ length: mult }, () => rollDrop(c.drops));
       const duration = turbo ? 360 : 1850;
-      const totalItems = 34;
-      const winIndex = 27;
+      const totalItems = 34, winIndex = 27;
       const boxWidth = document.querySelector(".lane-box")?.clientWidth || 320;
       const itemWidth = 82;
       const targetOffset = (winIndex * itemWidth) - (boxWidth / 2) + (itemWidth / 2);
@@ -564,18 +589,13 @@
         const items = [];
         for (let i = 0; i < totalItems; i++) {
           const d = i === winIndex ? winner : c.drops[Math.floor(Math.random() * c.drops.length)];
-          items.push(`<div class="lane-item"><div class="lane-emoji">${d.emoji}</div><div class="lane-label">${d.name}</div></div>`);
+          items.push(`<div class="lane-item">${d.img ? `<img src="${d.img}" onerror="this.outerHTML='<div class=lane-emoji>${d.emoji}</div>'" />` : `<div class="lane-emoji">${d.emoji}</div>`}<div class="lane-label">${d.name}</div></div>`);
         }
-        track.style.transition = "none";
-        track.style.transform = "translateX(0px)";
-        track.innerHTML = items.join("");
+        track.style.transition = "none"; track.style.transform = "translateX(0px)"; track.innerHTML = items.join("");
         requestAnimationFrame(() => {
           track.style.transition = `transform ${duration}ms cubic-bezier(0.12, 0.85, 0.22, 1)`;
           track.style.transform = `translateX(-${targetOffset}px)`;
-          if (!turbo) {
-            let ticks = 0;
-            const tickInterval = setInterval(() => { ticks++; playSound('tick'); if (ticks > 15) clearInterval(tickInterval); }, duration / 20);
-          }
+          if (!turbo) { let t = 0; const int = setInterval(() => { t++; playSound('tick'); if (t > 15) clearInterval(int); }, duration / 20); }
         });
       });
 
@@ -583,16 +603,13 @@
         playSound('win');
         currentLoot = winners.map((w, idx) => ({
           uid: Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 6),
-          name: w.name, emoji: w.emoji, giftKey: w.giftKey || null, stars: w.stars || 0, sell: w.sell, sold: false
+          name: w.name, emoji: w.emoji, img: w.img || null, stars: w.stars || 0, sell: w.sell, sold: false
         }));
         currentLoot.forEach(item => {
-          if (item.giftKey) s.gifts[item.giftKey] = (s.gifts[item.giftKey] || 0) + 1;
-          else if (item.stars) s.bal += item.stars;
+          if (item.img) { const key = "nft_" + item.name.replace(/\s+/g, '_'); s.gifts[key] = (s.gifts[key] || 0) + 1; s.gifts[key+"_img"] = item.img; s.gifts[key+"_sell"] = item.sell; }
+          else if (item.stars) { s.bal += item.stars; }
         });
-        save();
-        spinning = false;
-        renderAll();
-        openLootOverlay();
+        save(); spinning = false; renderAll(); openLootOverlay();
       }, duration + 120);
     };
 
@@ -603,22 +620,12 @@
     const sellLootItem = (uid) => {
       const item = currentLoot.find(x => x.uid === uid);
       if (!item || item.sold) return;
-      if (item.giftKey) {
-        if (!s.gifts[item.giftKey]) return;
-        s.gifts[item.giftKey] -= 1;
-        if (s.gifts[item.giftKey] === 0) delete s.gifts[item.giftKey];
-      } else {
-        s.bal -= item.stars;
-      }
-      s.bal += item.sell;
-      item.sold = true;
-      playSound('sell'); save(); renderLootOverlay();
+      if (item.img) { const key = "nft_" + item.name.replace(/\s+/g, '_'); if (!s.gifts[key]) return; s.gifts[key] -= 1; if (s.gifts[key] === 0) { delete s.gifts[key]; delete s.gifts[key+"_img"]; delete s.gifts[key+"_sell"]; } }
+      else { s.bal -= item.stars; }
+      s.bal += item.sell; item.sold = true; playSound('sell'); save(); renderLootOverlay();
     };
 
-    const sellAllLoot = () => {
-      currentLoot.forEach(item => { if (!item.sold) sellLootItem(item.uid); });
-      closeLootOverlay();
-    };
+    const sellAllLoot = () => { currentLoot.forEach(item => { if (!item.sold) sellLootItem(item.uid); }); closeLootOverlay(); };
 
     const renderLootOverlay = () => {
       const list = document.getElementById("lootList");
@@ -628,7 +635,7 @@
       list.innerHTML = currentLoot.map(item => `
         <div class="loot-row">
           <div class="loot-left">
-            <span style="font-size:28px;">${item.emoji}</span>
+            ${item.img ? `<img src="${item.img}" class="loot-img" onerror="this.outerHTML='<span style=font-size:28px>${item.emoji}</span>'" />` : `<span style="font-size:28px;">${item.emoji}</span>`}
             <div>
               <div style="font-size:14px;font-weight:900;">${item.name}</div>
               <div style="font-size:12px;color:#fde047;">${item.sold ? "Продано" : `Цена: ${item.sell} ⭐`}</div>
@@ -641,96 +648,66 @@
 
     const sellInventoryGift = (key) => {
       if (!s.gifts[key]) return;
-      const g = GIFTS[key];
+      const sell = s.gifts[key+"_sell"] || 10;
       s.gifts[key] -= 1;
-      if (s.gifts[key] === 0) delete s.gifts[key];
-      s.bal += g.sell;
-      playSound('sell'); save();
+      if (s.gifts[key] === 0) { delete s.gifts[key]; delete s.gifts[key+"_img"]; delete s.gifts[key+"_sell"]; }
+      s.bal += sell; playSound('sell'); save();
     };
 
     const sellAllInventory = () => {
-      const entries = Object.entries(s.gifts).filter(([, count]) => count > 0);
+      const entries = Object.entries(s.gifts).filter(([key, count]) => count > 0 && !key.endsWith("_img") && !key.endsWith("_sell"));
       if (!entries.length) return;
       if (!confirm("Точно продать все?")) return;
       let total = 0;
-      entries.forEach(([key, count]) => { total += GIFTS[key].sell * count; });
-      s.gifts = {}; s.bal += total;
-      playSound('sell'); save();
+      entries.forEach(([key]) => { total += (s.gifts[key+"_sell"] || 10) * s.gifts[key]; });
+      entries.forEach(([key]) => { delete s.gifts[key]; delete s.gifts[key+"_img"]; delete s.gifts[key+"_sell"]; });
+      s.bal += total; playSound('sell'); save();
     };
 
     const renderAll = () => {
-      const c = CASES[selectedCase];
       document.getElementById("bal").textContent = s.bal;
       document.getElementById("profileBal").textContent = s.bal;
-      document.getElementById("caseMiniIcon").textContent = c.icon;
-      document.getElementById("caseBoxTitle").textContent = c.name;
 
-      const btn = document.getElementById("openMainBtn");
-      if (c.daily) {
-        const status = getFreeCaseStatus();
-        if (status.locked) {
-          btn.textContent = `⏰ Доступно через ${formatTime(status.hours, status.minutes, status.seconds)}`;
-          btn.disabled = true;
-          btn.classList.add('locked');
-        } else {
-          btn.textContent = spinning ? "Открываем..." : `Открыть бесплатно`;
-          btn.disabled = spinning;
-          btn.classList.remove('locked');
-        }
-      } else {
-        btn.textContent = spinning ? "Открываем..." : `Открыть за ${c.price * mult} ⭐`;
-        btn.disabled = spinning;
-        btn.classList.remove('locked');
+      if (selectedCase) {
+        document.getElementById("caseMiniIcon").innerHTML = selectedCase.iconImg ? `<img src="${selectedCase.iconImg}" onerror="this.outerHTML='${selectedCase.icon}'" />` : selectedCase.icon;
+        document.getElementById("caseBoxTitle").textContent = selectedCase.name;
+        const btn = document.getElementById("openMainBtn");
+        btn.textContent = spinning ? "Открываем..." : `Открыть за ${selectedCase.price * mult} ⭐`;
+        btn.disabled = spinning; btn.classList.remove('locked');
+        document.getElementById("dropsGrid").innerHTML = selectedCase.drops.map(d => `
+          <div class="drop-card">
+            ${d.img ? `<img src="${d.img}" class="drop-img" onerror="this.outerHTML='<div class=drop-emoji>${d.emoji}</div>'" />` : `<div class="drop-emoji">${d.emoji}</div>`}
+            <div class="drop-name">${d.name}</div>
+            <div class="drop-meta">${d.sell} ⭐</div>
+            <div class="drop-chance">шанс</div>
+          </div>
+        `).join("");
       }
 
       document.getElementById("dailyBtn").disabled = Date.now() - s.last < 86400000;
 
-      document.getElementById("dropsGrid").innerHTML = c.drops.map(d => `
-        <div class="drop-card">
-          <div class="drop-emoji">${d.emoji}</div>
-          <div class="drop-name">${d.name}</div>
-          <div class="drop-meta">${d.sell} ⭐</div>
-          <div class="drop-chance">${d.chance}%</div>
-        </div>
-      `).join("");
-
-      const invEntries = Object.entries(s.gifts).filter(([, count]) => count > 0);
+      const invEntries = Object.entries(s.gifts).filter(([key, count]) => count > 0 && !key.endsWith("_img") && !key.endsWith("_sell"));
       const invGrid = document.getElementById("profileInvGrid");
       document.getElementById("invSellAllBtn").disabled = invEntries.length === 0;
       if (!invEntries.length) {
         invGrid.innerHTML = `<div class="card" style="grid-column:1/-1;margin:0;color:#94a3b8;font-size:13px;">Инвентарь пуст</div>`;
       } else {
         invGrid.innerHTML = invEntries.map(([key, count]) => {
-          const g = GIFTS[key];
-          return `
-            <div class="inv-card">
-              <div style="font-size:32px;line-height:1;">${g.emoji}</div>
-              <div style="font-size:11px;font-weight:900;line-height:1.15;">${g.name} ×${count}</div>
-              <button class="btn-sell" style="width:100%;" onclick="sellInventoryGift('${key}')">${g.sell} ⭐</button>
-            </div>
-          `;
+          const img = s.gifts[key+"_img"];
+          const sell = s.gifts[key+"_sell"] || 10;
+          const name = key.replace("nft_", "").replace(/_/g, ' ');
+          return `<div class="inv-card">
+            ${img ? `<img src="${img}" onerror="this.outerHTML='<div style=font-size:32px>🎁</div>'" />` : `<div style="font-size:32px;line-height:1;">🎁</div>`}
+            <div style="font-size:11px;font-weight:900;line-height:1.15;">${name} ×${count}</div>
+            <button class="btn-sell" style="width:100%;" onclick="sellInventoryGift('${key}')">${sell} ⭐</button>
+          </div>`;
         }).join("");
       }
 
-      renderCasesList();
+      renderCollectionTabs();
+      renderCasesGrid();
       renderTasks();
     };
-
-    setInterval(() => {
-      if (document.getElementById("page-cases").classList.contains("active") || 
-          (document.getElementById("page-case-detail").classList.contains("active") && selectedCase === 'free')) {
-        renderCasesList();
-        if (selectedCase === 'free') {
-          const status = getFreeCaseStatus();
-          const btn = document.getElementById("openMainBtn");
-          if (status.locked) {
-            btn.textContent = `⏰ Доступно через ${formatTime(status.hours, status.minutes, status.seconds)}`;
-            btn.disabled = true;
-            btn.classList.add('locked');
-          }
-        }
-      }
-    }, 1000);
 
     renderAll();
   </script>
