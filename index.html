@@ -166,6 +166,12 @@
       position: relative;
       flex-shrink: 0;
       overflow: hidden;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .avatar:active {
+      transform: scale(0.94);
     }
 
     .avatar img {
@@ -186,23 +192,64 @@
 
     .card {
       background: #1e293b;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
       text-align: center;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .case-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .case-desc {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .case-drops {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .drop-chip {
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .btn {
       width: 100%;
       padding: 12px;
-      margin-top: 10px;
+      margin-top: 8px;
       border: 0;
-      border-radius: 10px;
-      background: #2563eb;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
       color: #fff;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+    }
+
+    .btn.free-case {
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
     }
 
     .btn:disabled {
@@ -211,16 +258,136 @@
     }
 
     #res {
-      margin-top: 10px;
-      font-weight: 600;
+      margin-top: 12px;
+      font-weight: 700;
       color: #38bdf8;
+      min-height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 15px;
     }
 
-    #inv {
-      margin-top: 10px;
-      font-size: 13px;
-      color: #cbd5e1;
-      line-height: 1.5;
+    /* Модалка профиля и инвентаря */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #14192b;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .profile-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .profile-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #e879f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .close-btn {
+      border: 0;
+      background: #1e293b;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .inv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inv-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      gap: 10px;
+    }
+
+    .inv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gift-sticker {
+      font-size: 28px;
+      line-height: 1;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .sell-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sell-btn:active {
+      transform: scale(0.96);
     }
 
     /* Нижнее меню со снегом сверху */
@@ -305,7 +472,7 @@
         <span id="bal">100</span>
       </div>
       <button class="donate-btn" onclick="donate()">Пожертвовать</button>
-      <div class="avatar" id="avatar">PM</div>
+      <div class="avatar" id="avatar" onclick="openProfileModal()" title="Профиль и инвентарь">PM</div>
     </div>
   </header>
 
@@ -322,13 +489,28 @@
 
     <section class="tab-page" id="tab-cases">
       <div class="card">
-        <div>Кейс TopUpGo</div>
-        <button class="btn" onclick="openCase()">Открыть кейс (50 ⭐)</button>
-        <div id="res"></div>
+        <div class="case-title">Кейс за 0 ⭐</div>
+        <div class="case-desc">Бесплатный кейс: подарки Telegram (как стикеры) или 1–5 ⭐</div>
+        <div class="case-drops">
+          <div class="drop-chip"><span class="gift-sticker" style="font-size:18px">💝</span> Сердечко</div>
+          <div class="drop-chip"><span class="gift-sticker" style="font-size:18px">🧸</span> Мишка</div>
+          <div class="drop-chip">⭐ 1–5 звёзд</div>
+        </div>
+        <button class="btn free-case" onclick="openCase('free')">Открыть за 0 ⭐</button>
       </div>
+
       <div class="card">
-        <div>Инвентарь</div>
-        <div id="inv">пусто</div>
+        <div class="case-title">Кейс за 5 ⭐</div>
+        <div class="case-desc">Шанс на сердечко, мишку, 1–5 ⭐ + редкие подарки и розочка</div>
+        <div class="case-drops">
+          <div class="drop-chip"><span class="gift-sticker" style="font-size:18px">💝</span> Сердечко</div>
+          <div class="drop-chip"><span class="gift-sticker" style="font-size:18px">🧸</span> Мишка</div>
+          <div class="drop-chip"><span class="gift-sticker" style="font-size:18px">🎁</span> Подарок (25 ⭐)</div>
+          <div class="drop-chip"><span class="gift-sticker" style="font-size:18px">🌹</span> Розочка (25 ⭐)</div>
+          <div class="drop-chip">⭐ 1–5 звёзд</div>
+        </div>
+        <button class="btn" onclick="openCase('paid')">Открыть за 5 ⭐</button>
+        <div id="res"></div>
       </div>
     </section>
 
@@ -346,6 +528,30 @@
       </div>
     </section>
   </main>
+
+  <!-- Модалка профиля и инвентаря -->
+  <div class="modal-backdrop" id="profileModal" onclick="closeProfileOnBackdrop(event)">
+    <div class="modal">
+      <div class="modal-top">
+        <div style="font-size: 17px; font-weight: 800;">Профиль и инвентарь</div>
+        <button class="close-btn" onclick="closeProfileModal()">✕</button>
+      </div>
+
+      <div class="profile-box">
+        <div class="profile-avatar" id="modalAvatar">PM</div>
+        <div>
+          <div id="profileName" style="font-size: 16px; font-weight: 800;">Игрок TopUpGo</div>
+          <div id="profileUsername" style="font-size: 12px; color: #94a3b8;">@player</div>
+          <div style="font-size: 13px; color: #facc15; margin-top: 4px;">
+            Баланс: <span id="modalBal">100</span> ⭐
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size: 14px; font-weight: 700; margin-bottom: 8px;">Подарки в инвентаре</div>
+      <div class="inv-list" id="modalInv"></div>
+    </div>
+  </div>
 
   <!-- Нижнее меню со снегом -->
   <div class="bottom-nav-wrap">
@@ -377,19 +583,40 @@
       document.getElementById("splash").classList.add("hide");
     }, 1600);
 
-    // Аватарка из Telegram (если нет фото — инициалы)
+    // Данные подарков Telegram
+    const GIFTS = {
+      heart: { name: "Сердечко", emoji: "💝", sellPrice: 5 },
+      bear: { name: "Мишка", emoji: "🧸", sellPrice: 10 },
+      gift: { name: "Подарок", emoji: "🎁", sellPrice: 25 },
+      rose: { name: "Розочка", emoji: "🌹", sellPrice: 25 }
+    };
+
+    // Аватарка и профиль из Telegram
     const user = tg?.initDataUnsafe?.user;
     const avatarEl = document.getElementById("avatar");
-    if (user?.photo_url) {
-      const img = document.createElement("img");
-      img.src = user.photo_url;
-      img.alt = "avatar";
-      avatarEl.innerHTML = "";
-      avatarEl.appendChild(img);
-    } else if (user?.first_name) {
-      const f = user.first_name[0] || "";
-      const l = user.last_name?.[0] || "";
-      avatarEl.textContent = (f + l).toUpperCase();
+    const modalAvatarEl = document.getElementById("modalAvatar");
+
+    const setAvatarContent = (el) => {
+      if (user?.photo_url) {
+        const img = document.createElement("img");
+        img.src = user.photo_url;
+        img.alt = "avatar";
+        el.innerHTML = "";
+        el.appendChild(img);
+      } else if (user?.first_name) {
+        const f = user.first_name[0] || "";
+        const l = user.last_name?.[0] || "";
+        el.textContent = (f + l).toUpperCase() || "TG";
+      }
+    };
+
+    setAvatarContent(avatarEl);
+    setAvatarContent(modalAvatarEl);
+
+    if (user) {
+      const fullName = [user.first_name, user.last_name].filter(Boolean).join(" ") || "Игрок TopUpGo";
+      document.getElementById("profileName").textContent = fullName;
+      document.getElementById("profileUsername").textContent = user.username ? "@" + user.username : "ID: " + user.id;
     }
 
     // Переключение вкладок
@@ -400,11 +627,11 @@
       btn.classList.add("active");
     };
 
-    const pool = ["Common TopUpGo", "Rare TopUpGo", "Epic TopUpGo", "Legendary TopUpGo"];
-    let s = JSON.parse(localStorage.getItem("topupgo") || '{"bal":100,"last":0,"done":false,"inv":[]}');
+    let s = JSON.parse(localStorage.getItem("topupgo_v2") || '{"bal":100,"last":0,"done":false,"gifts":{}}');
+    if (!s.gifts || typeof s.gifts !== "object") s.gifts = {};
 
     const save = () => {
-      localStorage.setItem("topupgo", JSON.stringify(s));
+      localStorage.setItem("topupgo_v2", JSON.stringify(s));
       render();
     };
 
@@ -426,21 +653,112 @@
       save();
     };
 
-    const openCase = () => {
-      if (s.bal < 50) return alert("Мало звёзд");
-      s.bal -= 50;
-      const r = Math.random() * 100;
-      const item = r < 60 ? pool[0] : r < 88 ? pool[1] : r < 98 ? pool[2] : pool[3];
-      s.inv.push(item);
-      document.getElementById("res").textContent = "Выпало: " + item;
+    const addGift = (key) => {
+      s.gifts[key] = (s.gifts[key] || 0) + 1;
+    };
+
+    const openCase = (type) => {
+      const resEl = document.getElementById("res");
+
+      if (type === "paid") {
+        if (s.bal < 5) {
+          resEl.innerHTML = "Недостаточно звёзд (нужно 5 ⭐)";
+          return;
+        }
+        s.bal -= 5;
+      }
+
+      const roll = Math.random() * 100;
+
+      if (type === "free") {
+        if (roll < 30) {
+          addGift("heart");
+          resEl.innerHTML = `<span class="gift-sticker">💝</span> Выпало: Сердечко`;
+        } else if (roll < 55) {
+          addGift("bear");
+          resEl.innerHTML = `<span class="gift-sticker">🧸</span> Выпало: Мишка`;
+        } else {
+          const stars = Math.floor(Math.random() * 5) + 1;
+          s.bal += stars;
+          resEl.innerHTML = `⭐ Выпало: ${stars} звёзд`;
+        }
+      } else {
+        if (roll < 20) {
+          addGift("heart");
+          resEl.innerHTML = `<span class="gift-sticker">💝</span> Выпало: Сердечко`;
+        } else if (roll < 40) {
+          addGift("bear");
+          resEl.innerHTML = `<span class="gift-sticker">🧸</span> Выпало: Мишка`;
+        } else if (roll < 58) {
+          addGift("gift");
+          resEl.innerHTML = `<span class="gift-sticker">🎁</span> Выпало: Подарок (25 ⭐)`;
+        } else if (roll < 76) {
+          addGift("rose");
+          resEl.innerHTML = `<span class="gift-sticker">🌹</span> Выпало: Розочка (25 ⭐)`;
+        } else {
+          const stars = Math.floor(Math.random() * 5) + 1;
+          s.bal += stars;
+          resEl.innerHTML = `⭐ Выпало: ${stars} звёзд`;
+        }
+      }
+
       save();
+    };
+
+    const sellGift = (key) => {
+      if (!s.gifts[key] || s.gifts[key] <= 0) return;
+      const gift = GIFTS[key];
+      s.gifts[key] -= 1;
+      if (s.gifts[key] === 0) delete s.gifts[key];
+      s.bal += gift.sellPrice;
+      save();
+    };
+
+    const openProfileModal = () => {
+      render();
+      document.getElementById("profileModal").classList.add("open");
+    };
+
+    const closeProfileModal = () => {
+      document.getElementById("profileModal").classList.remove("open");
+    };
+
+    const closeProfileOnBackdrop = (e) => {
+      if (e.target.id === "profileModal") closeProfileModal();
+    };
+
+    const renderInventory = () => {
+      const container = document.getElementById("modalInv");
+      const entries = Object.entries(s.gifts).filter(([, count]) => count > 0);
+
+      if (!entries.length) {
+        container.innerHTML = `<div class="card" style="margin:0;color:#94a3b8;font-size:13px;">Инвентарь пуст</div>`;
+        return;
+      }
+
+      container.innerHTML = entries.map(([key, count]) => {
+        const g = GIFTS[key];
+        return `
+          <div class="inv-item">
+            <div class="inv-left">
+              <span class="gift-sticker">${g.emoji}</span>
+              <div>
+                <div style="font-size:14px;font-weight:700;">${g.name}</div>
+                <div style="font-size:12px;color:#94a3b8;">Количество: ${count} шт.</div>
+              </div>
+            </div>
+            <button class="sell-btn" onclick="sellGift('${key}')">Продать за ${g.sellPrice} ⭐</button>
+          </div>
+        `;
+      }).join("");
     };
 
     const render = () => {
       document.getElementById("bal").textContent = s.bal;
+      document.getElementById("modalBal").textContent = s.bal;
       document.getElementById("daily").disabled = Date.now() - s.last < 86400000;
       document.getElementById("task").disabled = s.done;
-      document.getElementById("inv").textContent = s.inv.length ? s.inv.slice(-5).join(", ") : "пусто";
+      renderInventory();
     };
 
     render();
