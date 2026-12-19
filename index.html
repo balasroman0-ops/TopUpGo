@@ -5,15 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>TopUpGo</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: "VAG Rounded Black", "VAG Rounded Std", "VAG Rounded", "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "VAG Rounded Black", "VAG Rounded Std", "VAG Rounded", "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
       background: #0d101d;
       color: #fff;
       padding: 12px 12px 115px;
@@ -86,7 +90,7 @@
       align-items: center;
       gap: 6px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 900;
       white-space: nowrap;
     }
 
@@ -114,7 +118,7 @@
       border-radius: 999px;
       padding: 6px 10px;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 900;
     }
 
     .donate-btn {
@@ -124,7 +128,7 @@
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
       color: #fff;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -136,7 +140,7 @@
       background: #e879f9;
       color: #fff;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -208,7 +212,7 @@
 
     .case-title {
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 900;
     }
 
     .case-price-pill {
@@ -217,7 +221,7 @@
       border-radius: 999px;
       padding: 4px 14px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
     }
 
     /* Вкладка открытого кейса */
@@ -231,7 +235,7 @@
       border-radius: 999px;
       padding: 8px 14px;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
       margin-bottom: 10px;
     }
@@ -332,7 +336,7 @@
 
     .lane-label {
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       color: #cbd5e1;
       white-space: nowrap;
     }
@@ -351,7 +355,7 @@
       background: linear-gradient(135deg, #6f63ff, #8a5cf6);
       color: #fff;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
     }
 
@@ -374,7 +378,7 @@
       background: #242b47;
       color: #cbd5e1;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
     }
 
@@ -390,40 +394,55 @@
       color: #fff;
     }
 
-    /* Блок добычи внутри вкладки кейса */
-    .loot-section {
+    /* Оверлей добычи поверх всего */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.84);
+      backdrop-filter: blur(8px);
       display: none;
-      background: #171c32;
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 14px;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1200;
     }
 
-    .loot-section.active {
-      display: block;
+    .overlay-backdrop.open {
+      display: flex;
+    }
+
+    .loot-frame {
+      width: 100%;
+      max-width: 410px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #171c32;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
 
     .loot-title {
       text-align: center;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 900;
       margin-bottom: 4px;
     }
 
     .loot-total {
       text-align: center;
-      font-size: 13px;
+      font-size: 14px;
       color: #fde047;
-      font-weight: 800;
-      margin-bottom: 10px;
+      font-weight: 900;
+      margin-bottom: 12px;
     }
 
     .loot-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .loot-row {
@@ -445,10 +464,10 @@
     .btn-sell {
       border: 0;
       border-radius: 10px;
-      padding: 8px 11px;
+      padding: 7px 10px;
       background: linear-gradient(135deg, #f59e0b, #eab308);
       color: #0f172a;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
@@ -467,11 +486,11 @@
 
     .btn-sell-all {
       border: 0;
-      border-radius: 12px;
-      padding: 11px;
+      border-radius: 14px;
+      padding: 12px;
       background: linear-gradient(135deg, #f59e0b, #ef4444);
       color: #fff;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 900;
       cursor: pointer;
     }
@@ -481,14 +500,14 @@
       cursor: not-allowed;
     }
 
-    .btn-hide-loot {
+    .btn-keep {
       border: 0;
-      border-radius: 12px;
-      padding: 11px;
+      border-radius: 14px;
+      padding: 12px;
       background: #2b3461;
       color: #fff;
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 900;
       cursor: pointer;
     }
 
@@ -519,9 +538,9 @@
     }
 
     .drop-emoji { font-size: 36px; line-height: 1.1; }
-    .drop-name { font-size: 11px; font-weight: 800; line-height: 1.2; }
-    .drop-meta { font-size: 11px; font-weight: 800; color: #fde047; }
-    .drop-chance { font-size: 10px; color: #93c5fd; font-weight: 700; }
+    .drop-name { font-size: 11px; font-weight: 900; line-height: 1.2; }
+    .drop-meta { font-size: 11px; font-weight: 900; color: #fde047; }
+    .drop-chance { font-size: 10px; color: #93c5fd; font-weight: 800; }
 
     /* Профиль (вкладка) */
     .profile-card {
@@ -596,25 +615,53 @@
       padding: 0 16px;
       background: #6f63ff;
       color: #fff;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
     }
 
+    /* Заголовок инвентаря + кнопка Продать всё */
+    .inv-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .inv-sell-all-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 7px 14px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .inv-sell-all-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* 3 подарка в ряд */
     .inv-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
     .inv-card {
       background: linear-gradient(180deg, #3c347a, #1d2342);
       border: 1px solid rgba(167, 139, 250, 0.35);
-      border-radius: 18px;
-      padding: 12px 10px;
+      border-radius: 16px;
+      padding: 10px 6px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
     }
 
@@ -655,7 +702,7 @@
       background: transparent;
       color: #a5b0cf;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 900;
       padding: 11px 6px;
       border-radius: 999px;
       cursor: pointer;
@@ -688,7 +735,7 @@
     <!-- Вкладка Игры -->
     <section class="page active" id="page-games">
       <div class="card">
-        <div style="font-weight:800;">Раздел «Игры»</div>
+        <div style="font-weight:900;">Раздел «Игры»</div>
         <div style="margin-top:8px;font-size:13px;color:#94a3b8;">Скоро здесь появятся мини-игры TopUpGo :)</div>
       </div>
     </section>
@@ -740,17 +787,6 @@
         </div>
       </div>
 
-      <!-- Добыча внутри вкладки кейса -->
-      <div class="loot-section" id="lootSection">
-        <div class="loot-title">Ваша добыча</div>
-        <div class="loot-total" id="lootTotal">Общая стоимость: 0 ⭐</div>
-        <div class="loot-list" id="lootList"></div>
-        <div class="loot-footer">
-          <button class="btn-sell-all" id="sellAllBtn" onclick="sellAllLoot()">Продать всё</button>
-          <button class="btn-hide-loot" onclick="hideLootSection()">Скрыть</button>
-        </div>
-      </div>
-
       <div class="section-heading">Что может выпасть</div>
       <div class="drops-grid" id="dropsGrid"></div>
     </section>
@@ -758,7 +794,7 @@
     <!-- Вкладка Задания -->
     <section class="page" id="page-tasks">
       <div class="card">
-        <div style="font-weight:800;">Задания</div>
+        <div style="font-weight:900;">Задания</div>
         <button class="open-main-btn" style="margin-top:12px;width:100%;" id="taskBtn" onclick="doTask()">Выполнить задание (+50 ⭐)</button>
       </div>
     </section>
@@ -766,7 +802,7 @@
     <!-- Вкладка Бонусы -->
     <section class="page" id="page-bonuses">
       <div class="card">
-        <div style="font-weight:800;">Ежедневный бонус</div>
+        <div style="font-weight:900;">Ежедневный бонус</div>
         <button class="open-main-btn" style="margin-top:12px;width:100%;" id="dailyBtn" onclick="doDaily()">Забрать Daily (+100 ⭐)</button>
       </div>
     </section>
@@ -797,10 +833,26 @@
         </div>
       </div>
 
-      <div style="font-size:15px;font-weight:900;margin-bottom:8px;">Инвентарь</div>
+      <div class="inv-header">
+        <div style="font-size:16px;font-weight:900;">Инвентарь</div>
+        <button class="inv-sell-all-btn" id="invSellAllBtn" onclick="sellAllInventory()">Продать всё</button>
+      </div>
       <div class="inv-grid" id="profileInvGrid"></div>
     </section>
   </main>
+
+  <!-- Отдельный фрейм добычи поверх всего -->
+  <div class="overlay-backdrop" id="lootOverlay" onclick="closeLootOnBackdrop(event)">
+    <div class="loot-frame">
+      <div class="loot-title">Ваша добыча</div>
+      <div class="loot-total" id="lootTotal">Общая стоимость: 0 ⭐</div>
+      <div class="loot-list" id="lootList"></div>
+      <div class="loot-footer">
+        <button class="btn-sell-all" id="sellAllBtn" onclick="sellAllLoot()">Продать всё</button>
+        <button class="btn-keep" onclick="closeLootOverlay()">Оставить</button>
+      </div>
+    </div>
+  </div>
 
   <div class="bottom-nav-wrap">
     <svg class="snow-cap" viewBox="0 0 400 22" preserveAspectRatio="none">
@@ -874,7 +926,7 @@
       document.getElementById("profileHandle").textContent = user.username ? "@" + user.username : "ID: " + user.id;
     }
 
-    let s = JSON.parse(localStorage.getItem("topupgo_v5") || '{"bal":100,"last":0,"done":false,"gifts":{},"promoUsed":false}');
+    let s = JSON.parse(localStorage.getItem("topupgo_v6") || '{"bal":100,"last":0,"done":false,"gifts":{},"promoUsed":false}');
     if (!s.gifts) s.gifts = {};
 
     let selectedCase = "free";
@@ -884,7 +936,7 @@
     let currentLoot = [];
 
     const save = () => {
-      localStorage.setItem("topupgo_v5", JSON.stringify(s));
+      localStorage.setItem("topupgo_v6", JSON.stringify(s));
       renderAll();
     };
 
@@ -902,7 +954,6 @@
 
     const openCaseTab = (key) => {
       selectedCase = key;
-      hideLootSection();
       switchTab("case-detail");
       buildLanes();
       renderAll();
@@ -992,7 +1043,6 @@
         return;
       }
 
-      hideLootSection();
       spinning = true;
       s.bal -= totalPrice;
       save();
@@ -1032,6 +1082,7 @@
           sold: false
         }));
 
+        // Сразу сохраняем подарки в инвентарь и звёзды на баланс
         currentLoot.forEach(item => {
           if (item.giftKey) {
             s.gifts[item.giftKey] = (s.gifts[item.giftKey] || 0) + 1;
@@ -1043,13 +1094,23 @@
 
         spinning = false;
         renderAll();
-        renderLootSection();
-        document.getElementById("lootSection").classList.add("active");
+        openLootOverlay();
       }, duration + 120);
     };
 
-    const hideLootSection = () => {
-      document.getElementById("lootSection").classList.remove("active");
+    const openLootOverlay = () => {
+      renderLootOverlay();
+      document.getElementById("lootOverlay").classList.add("open");
+    };
+
+    const closeLootOverlay = () => {
+      document.getElementById("lootOverlay").classList.remove("open");
+    };
+
+    const closeLootOnBackdrop = (e) => {
+      if (e.target.id === "lootOverlay") {
+        closeLootOverlay();
+      }
     };
 
     const sellLootItem = (uid) => {
@@ -1066,16 +1127,17 @@
       }
       item.sold = true;
       save();
-      renderLootSection();
+      renderLootOverlay();
     };
 
     const sellAllLoot = () => {
       currentLoot.forEach(item => {
         if (!item.sold) sellLootItem(item.uid);
       });
+      closeLootOverlay();
     };
 
-    const renderLootSection = () => {
+    const renderLootOverlay = () => {
       const list = document.getElementById("lootList");
       const unsoldTotal = currentLoot.filter(x => !x.sold).reduce((sum, x) => sum + x.sell, 0);
       document.getElementById("lootTotal").textContent = `Общая стоимость: ${unsoldTotal} ⭐`;
@@ -1086,7 +1148,7 @@
           <div class="loot-left">
             <span style="font-size:28px;">${item.emoji}</span>
             <div>
-              <div style="font-size:14px;font-weight:800;">${item.name}</div>
+              <div style="font-size:14px;font-weight:900;">${item.name}</div>
               <div style="font-size:12px;color:#fde047;">${item.sold ? "Продано" : `Цена: ${item.sell} ⭐`}</div>
             </div>
           </div>
@@ -1101,6 +1163,20 @@
       s.gifts[key] -= 1;
       if (s.gifts[key] === 0) delete s.gifts[key];
       s.bal += g.sell;
+      save();
+    };
+
+    const sellAllInventory = () => {
+      const entries = Object.entries(s.gifts).filter(([, count]) => count > 0);
+      if (!entries.length) return;
+      if (!confirm("Точно продать все?")) return;
+
+      let total = 0;
+      entries.forEach(([key, count]) => {
+        total += GIFTS[key].sell * count;
+      });
+      s.gifts = {};
+      s.bal += total;
       save();
     };
 
@@ -1129,6 +1205,8 @@
 
       const invEntries = Object.entries(s.gifts).filter(([, count]) => count > 0);
       const invGrid = document.getElementById("profileInvGrid");
+      document.getElementById("invSellAllBtn").disabled = invEntries.length === 0;
+
       if (!invEntries.length) {
         invGrid.innerHTML = `<div class="card" style="grid-column:1/-1;margin:0;color:#94a3b8;font-size:13px;">Инвентарь пуст</div>`;
       } else {
@@ -1136,9 +1214,9 @@
           const g = GIFTS[key];
           return `
             <div class="inv-card">
-              <div style="font-size:34px;">${g.emoji}</div>
-              <div style="font-size:13px;font-weight:800;">${g.name} ×${count}</div>
-              <button class="btn-sell" style="width:100%;" onclick="sellInventoryGift('${key}')">Продать (${g.sell} ⭐)</button>
+              <div style="font-size:32px;line-height:1;">${g.emoji}</div>
+              <div style="font-size:11px;font-weight:900;line-height:1.15;">${g.name} ×${count}</div>
+              <button class="btn-sell" style="width:100%;" onclick="sellInventoryGift('${key}')">${g.sell} ⭐</button>
             </div>
           `;
         }).join("");
