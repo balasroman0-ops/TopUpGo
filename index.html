@@ -68,7 +68,6 @@
       min-width: 0;
     }
 
-    /* Логотип TopUpGo в градиенте */
     .logo {
       font-size: 20px;
       font-weight: 900;
@@ -89,7 +88,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Зелёная точка + онлайн */
     .online-badge {
       display: flex;
       align-items: center;
@@ -121,7 +119,6 @@
       flex-shrink: 0;
     }
 
-    /* Баланс со звездой */
     .balance-pill {
       display: flex;
       align-items: center;
@@ -134,7 +131,6 @@
       font-weight: 700;
     }
 
-    /* Кнопка Пожертвовать */
     .donate-btn {
       border: 0;
       border-radius: 999px;
@@ -147,11 +143,6 @@
       white-space: nowrap;
     }
 
-    .donate-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Аватар профиля */
     .avatar {
       width: 34px;
       height: 34px;
@@ -163,15 +154,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       flex-shrink: 0;
       overflow: hidden;
       cursor: pointer;
       border: 2px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .avatar:active {
-      transform: scale(0.94);
     }
 
     .avatar img {
@@ -199,57 +185,207 @@
       border: 1px solid rgba(148, 163, 184, 0.14);
     }
 
-    .case-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .case-desc {
-      font-size: 13px;
-      color: #94a3b8;
-      margin-bottom: 10px;
-      line-height: 1.45;
-    }
-
-    .case-drops {
-      display: flex;
-      justify-content: center;
+    /* 2 кейса на одной строке */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .drop-chip {
-      background: #0f172a;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 12px;
-      padding: 6px 10px;
-      font-size: 13px;
+    .case-tile {
+      background: #14192b;
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      border-radius: 18px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .case-tile:active {
+      transform: scale(0.97);
+    }
+
+    .case-tile.selected {
+      border-color: #38bdf8;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
+      background: #19223a;
+    }
+
+    .case-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .case-img-wrap {
+      width: 96px;
+      height: 96px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.9));
       display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .case-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .case-price {
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fde047;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Панель выбранного кейса снизу */
+    .case-panel {
+      background: #14192b;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .turbo-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .turbo-toggle.active {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Рулетка с прокрутом содержимого */
+    .spinner-box {
+      position: relative;
+      height: 86px;
+      background: #0b1020;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .spinner-pointer {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: #facc15;
+      box-shadow: 0 0 10px #facc15;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .spinner-track {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      gap: 8px;
+      padding: 0 12px;
+      will-change: transform;
+    }
+
+    .spinner-item {
+      min-width: 78px;
+      height: 68px;
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .spinner-emoji {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .spinner-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    /* Выбор количества 1,2,3,4,5 + кнопка Открыть */
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .count-btn {
+      padding: 9px 0;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .count-btn.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #fff;
     }
 
     .btn {
       width: 100%;
       padding: 12px;
-      margin-top: 8px;
       border: 0;
       border-radius: 12px;
       background: linear-gradient(135deg, #2563eb, #4f46e5);
       color: #fff;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-    }
-
-    .btn.free-case {
-      background: linear-gradient(135deg, #0ea5e9, #22c55e);
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(0.98);
     }
 
     .btn:disabled {
@@ -257,16 +393,47 @@
       cursor: not-allowed;
     }
 
-    #res {
+    .drops-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
       margin-top: 12px;
-      font-weight: 700;
-      color: #38bdf8;
-      min-height: 22px;
+    }
+
+    .drop-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .drop-chance {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .drops-result {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       justify-content: center;
-      gap: 8px;
-      font-size: 15px;
+      min-height: 24px;
+    }
+
+    .win-badge {
+      background: #1e293b;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     /* Модалка профиля и инвентаря */
@@ -295,7 +462,6 @@
       border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 20px;
       padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
     .modal-top {
@@ -371,7 +537,6 @@
     .gift-sticker {
       font-size: 28px;
       line-height: 1;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
     }
 
     .sell-btn {
@@ -384,10 +549,6 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-    }
-
-    .sell-btn:active {
-      transform: scale(0.96);
     }
 
     /* Нижнее меню со снегом сверху */
@@ -436,7 +597,6 @@
       padding: 11px 6px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
       white-space: nowrap;
     }
 
@@ -447,14 +607,12 @@
   </style>
 </head>
 <body>
-  <!-- Экран входа с логотипом -->
   <div class="splash" id="splash">
     <div class="logo">
       <span class="logo-top">TopUp</span><span class="logo-go">Go</span>
     </div>
   </div>
 
-  <!-- Верхняя шапка -->
   <header class="header">
     <div class="header-left">
       <div class="logo">
@@ -476,7 +634,6 @@
     </div>
   </header>
 
-  <!-- Контент вкладок -->
   <main>
     <section class="tab-page active" id="tab-games">
       <div class="card">
@@ -488,29 +645,47 @@
     </section>
 
     <section class="tab-page" id="tab-cases">
-      <div class="card">
-        <div class="case-title">Кейс за 0 ⭐</div>
-        <div class="case-desc">Бесплатный кейс: подарки Telegram (как стикеры) или 1–5 ⭐</div>
-        <div class="case-drops">
-          <div class="drop-chip"><span class="gift-sticker" style="font-size:18px">💝</span> Сердечко</div>
-          <div class="drop-chip"><span class="gift-sticker" style="font-size:18px">🧸</span> Мишка</div>
-          <div class="drop-chip">⭐ 1–5 звёзд</div>
+      <div class="cases-grid">
+        <div class="case-tile selected" id="tile-free" onclick="selectCase('free')">
+          <div class="case-name">Стартовый</div>
+          <div class="case-img-wrap">
+            <img src="https://em-content.zobj.net/source/apple/391/wrapped-gift_1f381.png" alt="Стартовый кейс" />
+          </div>
+          <div class="case-price">0 ⭐</div>
         </div>
-        <button class="btn free-case" onclick="openCase('free')">Открыть за 0 ⭐</button>
+
+        <div class="case-tile" id="tile-paid" onclick="selectCase('paid')">
+          <div class="case-name">Премиум</div>
+          <div class="case-img-wrap">
+            <img src="https://em-content.zobj.net/source/apple/391/glowing-star_1f31f.png" alt="Премиум кейс" />
+          </div>
+          <div class="case-price">5 ⭐</div>
+        </div>
       </div>
 
-      <div class="card">
-        <div class="case-title">Кейс за 5 ⭐</div>
-        <div class="case-desc">Шанс на сердечко, мишку, 1–5 ⭐ + редкие подарки и розочка</div>
-        <div class="case-drops">
-          <div class="drop-chip"><span class="gift-sticker" style="font-size:18px">💝</span> Сердечко</div>
-          <div class="drop-chip"><span class="gift-sticker" style="font-size:18px">🧸</span> Мишка</div>
-          <div class="drop-chip"><span class="gift-sticker" style="font-size:18px">🎁</span> Подарок (25 ⭐)</div>
-          <div class="drop-chip"><span class="gift-sticker" style="font-size:18px">🌹</span> Розочка (25 ⭐)</div>
-          <div class="drop-chip">⭐ 1–5 звёзд</div>
+      <div class="case-panel">
+        <div class="panel-header">
+          <div class="panel-title" id="panelTitle">Кейс «Стартовый»</div>
+          <button class="turbo-toggle" id="turboBtn" onclick="toggleTurbo()">⚡ Турбо</button>
         </div>
-        <button class="btn" onclick="openCase('paid')">Открыть за 5 ⭐</button>
-        <div id="res"></div>
+
+        <div class="spinner-box">
+          <div class="spinner-pointer"></div>
+          <div class="spinner-track" id="spinnerTrack"></div>
+        </div>
+
+        <div class="controls-row">
+          <button class="count-btn active" onclick="setCount(1, this)">1</button>
+          <button class="count-btn" onclick="setCount(2, this)">2</button>
+          <button class="count-btn" onclick="setCount(3, this)">3</button>
+          <button class="count-btn" onclick="setCount(4, this)">4</button>
+          <button class="count-btn" onclick="setCount(5, this)">5</button>
+        </div>
+
+        <button class="btn" id="openBtn" onclick="openSelectedCases()">Открыть (0 ⭐)</button>
+
+        <div class="drops-result" id="dropsResult"></div>
+        <div class="drops-grid" id="dropsGrid"></div>
       </div>
     </section>
 
@@ -529,7 +704,6 @@
     </section>
   </main>
 
-  <!-- Модалка профиля и инвентаря -->
   <div class="modal-backdrop" id="profileModal" onclick="closeProfileOnBackdrop(event)">
     <div class="modal">
       <div class="modal-top">
@@ -553,7 +727,6 @@
     </div>
   </div>
 
-  <!-- Нижнее меню со снегом -->
   <div class="bottom-nav-wrap">
     <svg class="snow-cap" viewBox="0 0 400 22" preserveAspectRatio="none">
       <path d="M0,16 Q25,4 55,11 T120,8 T190,12 T260,6 T330,11 T400,14 L400,17 Q370,19 340,17 T270,18 T190,17 T110,18 T40,17 Q15,19 0,16 Z" fill="url(#snowGrad)" />
@@ -578,12 +751,10 @@
     tg?.ready();
     tg?.expand();
 
-    // Прячем экран загрузки через 1.6 сек
     setTimeout(() => {
       document.getElementById("splash").classList.add("hide");
     }, 1600);
 
-    // Данные подарков Telegram
     const GIFTS = {
       heart: { name: "Сердечко", emoji: "💝", sellPrice: 5 },
       bear: { name: "Мишка", emoji: "🧸", sellPrice: 10 },
@@ -591,11 +762,36 @@
       rose: { name: "Розочка", emoji: "🌹", sellPrice: 25 }
     };
 
-    // Аватарка и профиль из Telegram
-    const user = tg?.initDataUnsafe?.user;
-    const avatarEl = document.getElementById("avatar");
-    const modalAvatarEl = document.getElementById("modalAvatar");
+    const CASES = {
+      free: {
+        name: "Стартовый",
+        price: 0,
+        drops: [
+          { id: "heart", label: "Сердечко", emoji: "💝", chance: 25, giftKey: "heart" },
+          { id: "bear", label: "Мишка", emoji: "🧸", chance: 20, giftKey: "bear" },
+          { id: "stars_1", label: "1 ⭐", emoji: "⭐", chance: 22, stars: 1 },
+          { id: "stars_2", label: "2 ⭐", emoji: "⭐", chance: 15, stars: 2 },
+          { id: "stars_3", label: "3 ⭐", emoji: "⭐", chance: 10, stars: 3 },
+          { id: "stars_5", label: "5 ⭐", emoji: "⭐", chance: 8, stars: 5 }
+        ]
+      },
+      paid: {
+        name: "Премиум",
+        price: 5,
+        drops: [
+          { id: "heart", label: "Сердечко", emoji: "💝", chance: 16, giftKey: "heart" },
+          { id: "bear", label: "Мишка", emoji: "🧸", chance: 14, giftKey: "bear" },
+          { id: "gift", label: "Подарок", emoji: "🎁", chance: 15, giftKey: "gift" },
+          { id: "rose", label: "Розочка", emoji: "🌹", chance: 15, giftKey: "rose" },
+          { id: "stars_1", label: "1 ⭐", emoji: "⭐", chance: 14, stars: 1 },
+          { id: "stars_2", label: "2 ⭐", emoji: "⭐", chance: 11, stars: 2 },
+          { id: "stars_3", label: "3 ⭐", emoji: "⭐", chance: 9, stars: 3 },
+          { id: "stars_5", label: "5 ⭐", emoji: "⭐", chance: 6, stars: 5 }
+        ]
+      }
+    };
 
+    const user = tg?.initDataUnsafe?.user;
     const setAvatarContent = (el) => {
       if (user?.photo_url) {
         const img = document.createElement("img");
@@ -609,9 +805,8 @@
         el.textContent = (f + l).toUpperCase() || "TG";
       }
     };
-
-    setAvatarContent(avatarEl);
-    setAvatarContent(modalAvatarEl);
+    setAvatarContent(document.getElementById("avatar"));
+    setAvatarContent(document.getElementById("modalAvatar"));
 
     if (user) {
       const fullName = [user.first_name, user.last_name].filter(Boolean).join(" ") || "Игрок TopUpGo";
@@ -619,7 +814,6 @@
       document.getElementById("profileUsername").textContent = user.username ? "@" + user.username : "ID: " + user.id;
     }
 
-    // Переключение вкладок
     const switchTab = (name, btn) => {
       document.querySelectorAll(".tab-page").forEach(el => el.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
@@ -627,11 +821,16 @@
       btn.classList.add("active");
     };
 
-    let s = JSON.parse(localStorage.getItem("topupgo_v2") || '{"bal":100,"last":0,"done":false,"gifts":{}}');
+    let s = JSON.parse(localStorage.getItem("topupgo_v3") || '{"bal":100,"last":0,"done":false,"gifts":{}}');
     if (!s.gifts || typeof s.gifts !== "object") s.gifts = {};
 
+    let selectedCase = "free";
+    let openCount = 1;
+    let turbo = false;
+    let isSpinning = false;
+
     const save = () => {
-      localStorage.setItem("topupgo_v2", JSON.stringify(s));
+      localStorage.setItem("topupgo_v3", JSON.stringify(s));
       render();
     };
 
@@ -653,56 +852,123 @@
       save();
     };
 
-    const addGift = (key) => {
-      s.gifts[key] = (s.gifts[key] || 0) + 1;
+    const renderCasePanel = () => {
+      const c = CASES[selectedCase];
+      document.getElementById("panelTitle").textContent = `Кейс «${c.name}»`;
+      const totalCost = c.price * openCount;
+      const openBtn = document.getElementById("openBtn");
+      openBtn.textContent = isSpinning ? "Открываем..." : `Открыть (${totalCost} ⭐)`;
+      openBtn.disabled = isSpinning;
+
+      document.getElementById("dropsGrid").innerHTML = c.drops.map(d => `
+        <div class="drop-row">
+          <span>${d.emoji} ${d.label}</span>
+          <span class="drop-chance">${d.chance}%</span>
+        </div>
+      `).join("");
+
+      const track = document.getElementById("spinnerTrack");
+      if (!track.children.length) {
+        track.innerHTML = Array.from({ length: 16 }, () => {
+          const d = c.drops[Math.floor(Math.random() * c.drops.length)];
+          return `<div class="spinner-item"><div class="spinner-emoji">${d.emoji}</div><div class="spinner-label">${d.label}</div></div>`;
+        }).join("");
+      }
     };
 
-    const openCase = (type) => {
-      const resEl = document.getElementById("res");
+    const selectCase = (key) => {
+      if (isSpinning) return;
+      selectedCase = key;
+      document.getElementById("tile-free").classList.toggle("selected", key === "free");
+      document.getElementById("tile-paid").classList.toggle("selected", key === "paid");
+      document.getElementById("spinnerTrack").innerHTML = "";
+      document.getElementById("dropsResult").innerHTML = "";
+      renderCasePanel();
+    };
 
-      if (type === "paid") {
-        if (s.bal < 5) {
-          resEl.innerHTML = "Недостаточно звёзд (нужно 5 ⭐)";
-          return;
-        }
-        s.bal -= 5;
+    const setCount = (count, btn) => {
+      if (isSpinning) return;
+      openCount = count;
+      document.querySelectorAll(".count-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCasePanel();
+    };
+
+    const toggleTurbo = () => {
+      turbo = !turbo;
+      document.getElementById("turboBtn").classList.toggle("active", turbo);
+    };
+
+    const rollDrop = (drops) => {
+      const r = Math.random() * 100;
+      let acc = 0;
+      for (const d of drops) {
+        acc += d.chance;
+        if (r <= acc) return d;
+      }
+      return drops[drops.length - 1];
+    };
+
+    const spinOnce = (drops, winner) => new Promise((resolve) => {
+      const track = document.getElementById("spinnerTrack");
+      const totalItems = 34;
+      const winIndex = 27;
+      const items = [];
+
+      for (let i = 0; i < totalItems; i++) {
+        const d = i === winIndex ? winner : drops[Math.floor(Math.random() * drops.length)];
+        items.push(`<div class="spinner-item"><div class="spinner-emoji">${d.emoji}</div><div class="spinner-label">${d.label}</div></div>`);
       }
 
-      const roll = Math.random() * 100;
+      track.style.transition = "none";
+      track.style.transform = "translateX(0px)";
+      track.innerHTML = items.join("");
 
-      if (type === "free") {
-        if (roll < 30) {
-          addGift("heart");
-          resEl.innerHTML = `<span class="gift-sticker">💝</span> Выпало: Сердечко`;
-        } else if (roll < 55) {
-          addGift("bear");
-          resEl.innerHTML = `<span class="gift-sticker">🧸</span> Выпало: Мишка`;
-        } else {
-          const stars = Math.floor(Math.random() * 5) + 1;
-          s.bal += stars;
-          resEl.innerHTML = `⭐ Выпало: ${stars} звёзд`;
-        }
-      } else {
-        if (roll < 20) {
-          addGift("heart");
-          resEl.innerHTML = `<span class="gift-sticker">💝</span> Выпало: Сердечко`;
-        } else if (roll < 40) {
-          addGift("bear");
-          resEl.innerHTML = `<span class="gift-sticker">🧸</span> Выпало: Мишка`;
-        } else if (roll < 58) {
-          addGift("gift");
-          resEl.innerHTML = `<span class="gift-sticker">🎁</span> Выпало: Подарок (25 ⭐)`;
-        } else if (roll < 76) {
-          addGift("rose");
-          resEl.innerHTML = `<span class="gift-sticker">🌹</span> Выпало: Розочка (25 ⭐)`;
-        } else {
-          const stars = Math.floor(Math.random() * 5) + 1;
-          s.bal += stars;
-          resEl.innerHTML = `⭐ Выпало: ${stars} звёзд`;
-        }
+      const boxWidth = document.querySelector(".spinner-box").clientWidth;
+      const itemStep = 86;
+      const targetOffset = (winIndex * itemStep) - (boxWidth / 2) + 39;
+
+      requestAnimationFrame(() => {
+        const duration = turbo ? 280 : 1700;
+        track.style.transition = `transform ${duration}ms cubic-bezier(0.12, 0.85, 0.22, 1)`;
+        track.style.transform = `translateX(-${targetOffset}px)`;
+        setTimeout(resolve, duration + 60);
+      });
+    });
+
+    const openSelectedCases = async () => {
+      if (isSpinning) return;
+      const c = CASES[selectedCase];
+      const totalCost = c.price * openCount;
+      if (s.bal < totalCost) {
+        alert(`Недостаточно звёзд (нужно ${totalCost} ⭐)`);
+        return;
       }
 
+      isSpinning = true;
+      s.bal -= totalCost;
       save();
+
+      const resEl = document.getElementById("dropsResult");
+      resEl.innerHTML = "";
+      const wonList = [];
+
+      for (let i = 0; i < openCount; i++) {
+        const winner = rollDrop(c.drops);
+        await spinOnce(c.drops, winner);
+
+        if (winner.giftKey) {
+          s.gifts[winner.giftKey] = (s.gifts[winner.giftKey] || 0) + 1;
+        } else if (winner.stars) {
+          s.bal += winner.stars;
+        }
+        wonList.push(winner);
+        save();
+      }
+
+      resEl.innerHTML = wonList.map(w => `<div class="win-badge">${w.emoji} ${w.label}</div>`).join("");
+      isSpinning = false;
+      renderCasePanel();
     };
 
     const sellGift = (key) => {
@@ -758,6 +1024,7 @@
       document.getElementById("modalBal").textContent = s.bal;
       document.getElementById("daily").disabled = Date.now() - s.last < 86400000;
       document.getElementById("task").disabled = s.done;
+      renderCasePanel();
       renderInventory();
     };
 
