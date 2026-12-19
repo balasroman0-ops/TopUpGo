@@ -2,54 +2,833 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>TopUpGo</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 16px; text-align: center; }
-    .card { background: #1e293b; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    button { width: 100%; padding: 12px; margin-top: 8px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font-size: 15px; cursor: pointer; }
-    button:disabled { opacity: 0.5; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "VAG Rounded Black", "VAG Rounded Std", "VAG Rounded", "Nunito", -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #0d101d; color: #fff; padding: 12px 12px 115px; min-height: 100vh; overflow-x: hidden; }
+    .splash { position: fixed; inset: 0; background: #0d101d; display: flex; align-items: center; justify-content: center; z-index: 9999; transition: opacity 0.4s ease, visibility 0.4s ease; }
+    .splash.hide { opacity: 0; visibility: hidden; }
+    .splash .logo { font-size: 46px; letter-spacing: -1px; }
+    .header { display: flex; align-items: center; justify-content: space-between; background: #161b30; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 18px; padding: 10px 12px; margin-bottom: 12px; gap: 8px; }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo { font-size: 20px; font-weight: 900; letter-spacing: -0.5px; white-space: nowrap; line-height: 1; }
+    .logo-top { background: linear-gradient(135deg, #22d3ee, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .logo-go { background: linear-gradient(135deg, #a855f7, #facc15); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .online-badge { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 900; white-space: nowrap; }
+    .online-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.8); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .balance-pill { display: flex; align-items: center; gap: 5px; background: #222946; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 6px 10px; font-size: 13px; font-weight: 900; }
+    .donate-btn { border: 0; border-radius: 999px; padding: 8px 13px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); transition: transform 0.1s; }
+    .donate-btn:active { transform: scale(0.95); }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; background: #e879f9; color: #fff; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; border: 2px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .card { background: #1a2038; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 18px; padding: 16px; margin-bottom: 12px; text-align: center; }
+    .cases-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .case-card { background: #1b2036; border: 2px solid rgba(148, 163, 184, 0.16); border-radius: 24px; overflow: hidden; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+    .case-card:active { transform: scale(0.96); }
+    .case-card:hover { border-color: #7c6cff; box-shadow: 0 8px 24px rgba(124, 108, 255, 0.2); }
+    .case-thumb { width: 100%; aspect-ratio: 1 / 1; background: radial-gradient(circle at 50% 40%, #2f3863, #141829); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .sticker-bg-shape { position: absolute; width: 140%; height: 140%; background: conic-gradient(from 180deg at 50% 50%, rgba(111, 99, 255, 0.25), transparent, rgba(34, 211, 238, 0.25)); border-radius: 50%; filter: blur(24px); animation: spin 12s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .sticker-emoji { font-size: 76px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)); animation: float 3s ease-in-out infinite; z-index: 2; line-height: 1; }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+    .sticker-text { font-size: 16px; font-weight: 900; color: rgba(255,255,255,0.9); margin-top: 8px; text-transform: uppercase; letter-spacing: 2px; z-index: 2; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+    .case-footer { padding: 12px 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .case-title { font-size: 15px; font-weight: 900; }
+    .case-price-pill { background: #6f63ff; color: #fff; border-radius: 999px; padding: 5px 16px; font-size: 13px; font-weight: 900; box-shadow: 0 4px 12px rgba(111, 99, 255, 0.3); }
+    .case-price-pill.locked { background: linear-gradient(135deg, #f59e0b, #ef4444); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(148, 163, 184, 0.25); background: #1a2038; color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 900; cursor: pointer; margin-bottom: 10px; }
+    .case-box { background: #1b2036; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 22px; padding: 14px; margin-bottom: 14px; }
+    .case-box-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .case-mini-icon { width: 40px; height: 40px; border-radius: 12px; background: #273054; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+    .lanes-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .lane-box { position: relative; height: 82px; background: #111526; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 16px; overflow: hidden; }
+    .lane-pointer-top, .lane-pointer-bottom { position: absolute; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; z-index: 5; pointer-events: none; }
+    .lane-pointer-top { top: 2px; border-top: 8px solid #facc15; }
+    .lane-pointer-bottom { bottom: 2px; border-bottom: 8px solid #facc15; }
+    .lane-track { display: flex; align-items: center; height: 100%; gap: 8px; padding: 0 10px; will-change: transform; }
+    .lane-item { min-width: 74px; height: 64px; border-radius: 14px; background: linear-gradient(180deg, #2b3461, #1b213d); border: 1px solid rgba(167, 139, 250, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex-shrink: 0; }
+    .lane-emoji { font-size: 28px; line-height: 1; }
+    .lane-label { font-size: 10px; font-weight: 800; color: #cbd5e1; white-space: nowrap; }
+    .open-action-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .open-main-btn { flex: 1; height: 48px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #6f63ff, #8a5cf6); color: #fff; font-size: 15px; font-weight: 900; cursor: pointer; transition: opacity 0.2s; }
+    .open-main-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .open-main-btn.locked { background: linear-gradient(135deg, #475569, #334155); }
+    .mult-row { display: grid; grid-template-columns: repeat(5, 1fr) 1.25fr; gap: 6px; }
+    .mult-btn, .turbo-btn { height: 38px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.25); background: #242b47; color: #cbd5e1; font-size: 13px; font-weight: 900; cursor: pointer; }
+    .mult-btn.active { background: #6f63ff; border-color: #9f96ff; color: #fff; }
+    .turbo-btn.active { background: linear-gradient(135deg, #f59e0b, #ef4444); border-color: transparent; color: #fff; }
+    .overlay-backdrop { position: fixed; inset: 0; background: rgba(5, 8, 18, 0.84); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1200; }
+    .overlay-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    .loot-frame { width: 100%; max-width: 410px; max-height: 86vh; overflow-y: auto; background: #171c32; border: 1px solid rgba(167, 139, 250, 0.45); border-radius: 24px; padding: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7); }
+    .loot-title { text-align: center; font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+    .loot-total { text-align: center; font-size: 14px; color: #fde047; font-weight: 900; margin-bottom: 12px; }
+    .loot-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .loot-row { display: flex; align-items: center; justify-content: space-between; background: #222947; border-radius: 14px; padding: 10px 12px; gap: 10px; }
+    .loot-left { display: flex; align-items: center; gap: 10px; }
+    .btn-sell { border: 0; border-radius: 10px; padding: 7px 10px; background: linear-gradient(135deg, #f59e0b, #eab308); color: #0f172a; font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+    .btn-sell:disabled { opacity: 0.4; cursor: not-allowed; }
+    .loot-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-sell-all { border: 0; border-radius: 14px; padding: 12px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; }
+    .btn-sell-all:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-keep { border: 0; border-radius: 14px; padding: 12px; background: #2b3461; color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; }
+    .section-heading { text-align: center; font-size: 20px; font-weight: 900; margin: 10px 0 12px; }
+    .drops-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .drop-card { background: linear-gradient(180deg, #3c347a, #21274a); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 16px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .drop-emoji { font-size: 36px; line-height: 1.1; }
+    .drop-name { font-size: 11px; font-weight: 900; line-height: 1.2; }
+    .drop-meta { font-size: 11px; font-weight: 900; color: #fde047; }
+    .drop-chance { font-size: 10px; color: #93c5fd; font-weight: 800; }
+    .profile-card { background: #1a2038; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 22px; padding: 16px; margin-bottom: 12px; }
+    .profile-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .profile-avatar-big { width: 58px; height: 58px; border-radius: 50%; background: #e879f9; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; }
+    .profile-avatar-big img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-balance-box { text-align: center; border-top: 1px solid rgba(148, 163, 184, 0.14); padding-top: 12px; }
+    .promo-card, .ref-card { background: #1e2444; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 20px; padding: 14px; margin-bottom: 12px; }
+    .promo-row, .ref-row { display: flex; gap: 8px; margin-top: 10px; }
+    .promo-input { flex: 1; background: #111526; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px; padding: 10px 12px; color: #fff; font-size: 14px; outline: none; }
+    .promo-btn, .ref-btn { border: 0; border-radius: 12px; padding: 0 16px; background: #6f63ff; color: #fff; font-weight: 900; cursor: pointer; white-space: nowrap; }
+    .inv-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px; }
+    .inv-sell-all-btn { border: 0; border-radius: 999px; padding: 7px 14px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+    .inv-sell-all-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .inv-card { background: linear-gradient(180deg, #3c347a, #1d2342); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 16px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; }
+    .bottom-nav-wrap { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: calc(100% - 24px); max-width: 420px; z-index: 100; }
+    .snow-cap { position: absolute; top: -15px; left: 24px; right: 24px; height: 20px; pointer-events: none; z-index: 2; }
+    .bottom-nav { position: relative; display: flex; background: rgba(38, 43, 74, 0.96); border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 999px; padding: 5px; backdrop-filter: blur(8px); }
+    .nav-btn { flex: 1; border: 0; background: transparent; color: #a5b0cf; font-size: 13px; font-weight: 900; padding: 11px 6px; border-radius: 999px; cursor: pointer; }
+    .nav-btn.active { background: rgba(99, 108, 155, 0.65); color: #fff; }
+    .tasks-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding: 0 4px; }
+    .tasks-title { font-size: 20px; font-weight: 900; }
+    .tasks-progress-total { font-size: 13px; font-weight: 900; color: #22d3ee; background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.3); padding: 4px 10px; border-radius: 999px; }
+    .task-card { display: flex; align-items: center; gap: 12px; background: #1a2038; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 18px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease; position: relative; overflow: hidden; }
+    .task-card:active { transform: scale(0.98); }
+    .task-card.done { background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(34, 197, 94, 0.04)); border-color: rgba(34, 197, 94, 0.35); cursor: default; }
+    .task-card.pending { border-color: rgba(250, 204, 21, 0.4); }
+    .task-icon { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #22d3ee, #3b82f6); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; box-shadow: 0 4px 14px rgba(34, 211, 238, 0.35); }
+    .task-card.done .task-icon { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35); }
+    .task-card.pending .task-icon { background: linear-gradient(135deg, #f59e0b, #ef4444); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35); }
+    .task-body { flex: 1; min-width: 0; }
+    .task-name { font-size: 14px; font-weight: 900; display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .task-arrow { color: #64748b; font-size: 12px; }
+    .task-card.done .task-arrow { color: #22c55e; }
+    .task-progress-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .task-bar { flex: 1; height: 6px; border-radius: 999px; background: #111526; overflow: hidden; border: 1px solid rgba(148, 163, 184, 0.1); }
+    .task-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22d3ee, #6f63ff); border-radius: 999px; transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .task-card.done .task-bar-fill { background: linear-gradient(90deg, #22c55e, #16a34a); width: 100%; }
+    .task-card.pending .task-bar-fill { background: linear-gradient(90deg, #f59e0b, #ef4444); width: 50%; animation: pendingPulse 1s ease-in-out infinite; }
+    @keyframes pendingPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .task-count { font-size: 12px; font-weight: 900; color: #94a3b8; flex-shrink: 0; }
+    .task-card.done .task-count { color: #22c55e; }
+    .task-reward { display: flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 900; color: #fde047; flex-shrink: 0; }
+    .task-reward-star { font-size: 18px; filter: drop-shadow(0 2px 6px rgba(253, 224, 71, 0.5)); }
+    .task-check { color: #22c55e; font-size: 18px; font-weight: 900; }
+    .ref-info { font-size: 11px; color: #64748b; margin-top: 6px; line-height: 1.4; }
+    .ref-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .ref-item { display: flex; align-items: center; justify-content: space-between; background: #111526; border-radius: 10px; padding: 8px 12px; font-size: 12px; }
+    .ref-item-name { color: #22d3ee; font-weight: 900; }
+    .ref-item-date { color: #64748b; font-size: 10px; }
+    .loading-overlay { position: fixed; inset: 0; background: rgba(5, 8, 18, 0.85); display: none; align-items: center; justify-content: center; z-index: 2000; flex-direction: column; gap: 12px; }
+    .loading-overlay.show { display: flex; }
+    .spinner { width: 48px; height: 48px; border: 4px solid rgba(111, 99, 255, 0.2); border-top-color: #6f63ff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    .loading-text { font-size: 14px; font-weight: 900; color: #cbd5e1; }
   </style>
 </head>
 <body>
-  <h3>TopUpGo</h3>
-  <div class="card">
-    <div>Баланс: <b id="bal">100</b></div>
-    <button id="daily" onclick="daily()">Daily (+100)</button>
+  <div class="splash" id="splash">
+    <div class="logo"><span class="logo-top">TopUp</span><span class="logo-go">Go</span></div>
   </div>
-  <div class="card">
-    <button onclick="openCase()">Кейс (50)</button>
-    <div id="res" style="margin-top:8px;"></div>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text" id="loadingText">Загрузка...</div>
   </div>
-  <div class="card">
-    <button id="task" onclick="task()">Задание (+50)</button>
-    <div id="inv" style="margin-top:8px;font-size:13px;"></div>
+
+  <header class="header">
+    <div class="header-left">
+      <div class="logo"><span class="logo-top">TopUp</span><span class="logo-go">Go</span></div>
+      <div class="online-badge"><span class="online-dot"></span><span id="online">1</span></div>
+    </div>
+    <div class="header-right">
+      <div class="balance-pill"><span>⭐</span><span id="bal">0</span></div>
+      <button class="donate-btn" onclick="donate()">Пожертвовать</button>
+      <div class="avatar" id="avatar" onclick="switchTab('profile')">PM</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="page-games">
+      <div class="card">
+        <div style="font-weight:900;">Раздел «Игры»</div>
+        <div style="margin-top:8px;font-size:13px;color:#94a3b8;">Скоро здесь появятся мини-игры TopUpGo :)</div>
+      </div>
+    </section>
+
+    <section class="page" id="page-cases">
+      <div class="cases-row" id="casesList"></div>
+    </section>
+
+    <section class="page" id="page-case-detail">
+      <button class="back-btn" onclick="switchTab('cases')">← Назад к кейсам</button>
+      <div class="case-box">
+        <div class="case-box-head">
+          <div class="case-mini-icon" id="caseMiniIcon">🎁</div>
+          <div style="font-size:18px;font-weight:900;" id="caseBoxTitle">Ежедневный</div>
+        </div>
+        <div class="lanes-wrap" id="lanesWrap"></div>
+        <div class="open-action-row">
+          <button class="open-main-btn" id="openMainBtn" onclick="openCasesSimultaneously()">Открыть</button>
+        </div>
+        <div class="mult-row">
+          <button class="mult-btn active" onclick="setMult(1, this)">x1</button>
+          <button class="mult-btn" onclick="setMult(2, this)">x2</button>
+          <button class="mult-btn" onclick="setMult(3, this)">x3</button>
+          <button class="mult-btn" onclick="setMult(4, this)">x4</button>
+          <button class="mult-btn" onclick="setMult(5, this)">x5</button>
+          <button class="turbo-btn" id="turboBtn" onclick="toggleTurbo()">⚡</button>
+        </div>
+      </div>
+      <div class="section-heading">Что может выпасть</div>
+      <div class="drops-grid" id="dropsGrid"></div>
+    </section>
+
+    <section class="page" id="page-tasks">
+      <div class="tasks-header">
+        <div class="tasks-title">Задания</div>
+        <div class="tasks-progress-total" id="tasksProgressTotal">0/3</div>
+      </div>
+      <div id="tasksList"></div>
+    </section>
+
+    <section class="page" id="page-bonuses">
+      <div class="card">
+        <div style="font-weight:900;">Ежедневный бонус</div>
+        <button class="open-main-btn" style="margin-top:12px;width:100%;" id="dailyBtn" onclick="doDaily()">Забрать Daily (+100 ⭐)</button>
+      </div>
+    </section>
+
+    <section class="page" id="page-profile">
+      <button class="back-btn" onclick="switchTab('games')">← Назад</button>
+      <div class="profile-card">
+        <div class="profile-top">
+          <div class="profile-avatar-big" id="profileAvatarBig">PM</div>
+          <div>
+            <div style="font-size:18px;font-weight:900;" id="profileName">Игрок</div>
+            <div style="font-size:13px;color:#94a3b8;" id="profileHandle">@player</div>
+          </div>
+        </div>
+        <div class="profile-balance-box">
+          <div style="font-size:13px;color:#cbd5e1;">Баланс</div>
+          <div style="font-size:28px;font-weight:900;margin-top:4px;">⭐ <span id="profileBal">0</span></div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div style="font-size:15px;font-weight:900;">👥 Мои рефералы</div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">Приглашено друзей: <span id="refCount" style="color:#22d3ee;font-weight:900;">0</span></div>
+        <div class="ref-list" id="refList"></div>
+        <div class="ref-row">
+          <button class="ref-btn" style="flex:1;" onclick="copyRefLink()">Скопировать ссылку</button>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div style="font-size:15px;font-weight:900;">🎁 Промокод</div>
+        <div class="promo-row">
+          <input class="promo-input" id="promoInput" placeholder="Введите промокод (TOPUP)" />
+          <button class="promo-btn" onclick="applyPromo()">Активировать</button>
+        </div>
+      </div>
+
+      <div class="inv-header">
+        <div style="font-size:16px;font-weight:900;">Инвентарь</div>
+        <button class="inv-sell-all-btn" id="invSellAllBtn" onclick="sellAllInventory()">Продать всё</button>
+      </div>
+      <div class="inv-grid" id="profileInvGrid"></div>
+    </section>
+  </main>
+
+  <div class="overlay-backdrop" id="lootOverlay" onclick="closeLootOnBackdrop(event)">
+    <div class="loot-frame">
+      <div class="loot-title">Ваша добыча</div>
+      <div class="loot-total" id="lootTotal">Общая стоимость: 0 ⭐</div>
+      <div class="loot-list" id="lootList"></div>
+      <div class="loot-footer">
+        <button class="btn-sell-all" id="sellAllBtn" onclick="sellAllLoot()">Продать всё</button>
+        <button class="btn-keep" onclick="closeLootOverlay()">Оставить</button>
+      </div>
+    </div>
   </div>
+
+  <div class="bottom-nav-wrap">
+    <svg class="snow-cap" viewBox="0 0 400 22" preserveAspectRatio="none">
+      <path d="M0,16 Q25,4 55,11 T120,8 T190,12 T260,6 T330,11 T400,14 L400,17 Q370,19 340,17 T270,18 T190,17 T110,18 T40,17 Q15,19 0,16 Z" fill="#f8fbff" />
+    </svg>
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-nav="games" onclick="switchTab('games')">Игры</button>
+      <button class="nav-btn" data-nav="cases" onclick="switchTab('cases')">Кейсы</button>
+      <button class="nav-btn" data-nav="tasks" onclick="switchTab('tasks')">Задания</button>
+      <button class="nav-btn" data-nav="bonuses" onclick="switchTab('bonuses')">Бонусы</button>
+    </nav>
+  </div>
+
   <script>
+    // ==================== API КОНФИГ ====================
+    // !!! ЗАМЕНИ НА СВОЙ HTTPS URL ПОСЛЕ ЗАПУСКА СЕРВЕРА !!!
+    const API_BASE = "https://550e6964ddf33b.app.lhr.life";
+
+    const API = {
+      async get(path, method = "GET", body = null) {
+        const initData = window.Telegram?.WebApp?.initData || "";
+        const res = await fetch(API_BASE + path, {
+          method,
+          headers: {
+            "Content-Type": "application/json",
+            "x-telegram-init-data": initData
+          },
+          body: body ? JSON.stringify(body) : null
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || "Ошибка сервера");
+        return data;
+      },
+      user: () => API.get("/api/user"),
+      openCase: (case_key, mult) => API.get("/api/open-case", "POST", { case_key, mult }),
+      sellItem: (item_key, sell) => API.get("/api/sell-item", "POST", { item_key, sell }),
+      sellAll: () => API.get("/api/sell-all", "POST"),
+      daily: () => API.get("/api/daily", "POST"),
+      checkTask: (task_id) => API.get("/api/check-task", "POST", { task_id }),
+      promo: (code) => API.get("/api/promo", "POST", { code }),
+    };
+
+    // ==================== ЗВУКИ ====================
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const playSound = (type) => {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'tick') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(800, now);
+        osc.frequency.exponentialRampToValueAtTime(300, now + 0.05);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+        osc.start(now); osc.stop(now + 0.05);
+      } else if (type === 'win') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(400, now);
+        osc.frequency.linearRampToValueAtTime(800, now + 0.1);
+        osc.frequency.linearRampToValueAtTime(1200, now + 0.2);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.linearRampToValueAtTime(0, now + 0.4);
+        osc.start(now); osc.stop(now + 0.4);
+      } else if (type === 'sell') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.linearRampToValueAtTime(0, now + 0.15);
+        osc.start(now); osc.stop(now + 0.15);
+      }
+    };
+
     const tg = window.Telegram?.WebApp;
-    tg?.ready(); tg?.expand();
-    const pool = ["Common TopUpGo", "Rare TopUpGo", "Epic TopUpGo", "Legendary TopUpGo"];
-    let s = JSON.parse(localStorage.getItem("topupgo") || '{"bal":100,"last":0,"done":false,"inv":[]}');
-    const save = () => { localStorage.setItem("topupgo", JSON.stringify(s)); render(); };
-    const daily = () => { if (Date.now() - s.last < 86400000) return; s.bal += 100; s.last = Date.now(); save(); };
-    const task = () => { if (s.done) return; s.done = true; s.bal += 50; save(); };
-    const openCase = () => {
-      if (s.bal < 50) return alert("Мало монет");
-      s.bal -= 50;
-      const r = Math.random() * 100;
-      const item = r < 60 ? pool[0] : r < 88 ? pool[1] : r < 98 ? pool[2] : pool[3];
-      s.inv.push(item);
-      document.getElementById("res").textContent = "Выпало: " + item;
-      save();
+    tg?.ready();
+    tg?.expand();
+    setTimeout(() => document.getElementById("splash").classList.add("hide"), 1300);
+
+    const GIFTS = {
+      heart: { name: "Сердечко", emoji: "💝", sell: 5 },
+      bear: { name: "Мишка", emoji: "🧸", sell: 10 },
+      gift: { name: "Подарок", emoji: "🎁", sell: 25 },
+      rose: { name: "Розочка", emoji: "🌹", sell: 25 }
     };
-    const render = () => {
-      document.getElementById("bal").textContent = s.bal;
-      document.getElementById("daily").disabled = Date.now() - s.last < 86400000;
-      document.getElementById("task").disabled = s.done;
-      document.getElementById("inv").textContent = "Инвентарь: " + (s.inv.slice(-5).join(", ") || "пусто");
+
+    const CASES = {
+      free: {
+        name: "Ежедневный", icon: "🎁", iconLocked: "⏰", price: 0, daily: true,
+        drops: [
+          { id: "heart", name: "Сердечко", emoji: "💝", chance: 25, giftKey: "heart", sell: 5 },
+          { id: "bear", name: "Мишка", emoji: "🧸", chance: 20, giftKey: "bear", sell: 10 },
+          { id: "s1", name: "1 звезда", emoji: "⭐", chance: 22, stars: 1, sell: 1 },
+          { id: "s2", name: "2 звезды", emoji: "⭐", chance: 15, stars: 2, sell: 2 },
+          { id: "s3", name: "3 звезды", emoji: "⭐", chance: 10, stars: 3, sell: 3 },
+          { id: "s5", name: "5 звёзд", emoji: "🌟", chance: 8, stars: 5, sell: 5 }
+        ]
+      },
+      paid: {
+        name: "Премиум", icon: "💎", price: 5, daily: false,
+        drops: [
+          { id: "heart", name: "Сердечко", emoji: "💝", chance: 15, giftKey: "heart", sell: 5 },
+          { id: "bear", name: "Мишка", emoji: "🧸", chance: 14, giftKey: "bear", sell: 10 },
+          { id: "gift", name: "Подарок", emoji: "🎁", chance: 16, giftKey: "gift", sell: 25 },
+          { id: "rose", name: "Розочка", emoji: "🌹", chance: 16, giftKey: "rose", sell: 25 },
+          { id: "s1", name: "1 звезда", emoji: "⭐", chance: 14, stars: 1, sell: 1 },
+          { id: "s2", name: "2 звезды", emoji: "⭐", chance: 11, stars: 2, sell: 2 },
+          { id: "s3", name: "3 звезды", emoji: "⭐", chance: 9, stars: 3, sell: 3 },
+          { id: "s5", name: "5 звёзд", emoji: "🌟", chance: 5, stars: 5, sell: 5 }
+        ]
+      }
     };
-    render();
+
+    const TASKS = [
+      { id: "news", name: "Подпишись на новости", icon: "📰", reward: 2, link: "https://t.me/TopUpGoQ" },
+      { id: "chat", name: "Вступи в чат канала", icon: "💬", reward: 2, link: "https://t.me/+oPdMrwi2vLswMmQy" },
+      { id: "promo", name: "Подпишись на промокоды", icon: "🎟️", reward: 2, link: "https://t.me/TopUpGop" }
+    ];
+
+    const user = tg?.initDataUnsafe?.user;
+    const fillAvatar = (el) => {
+      if (user?.photo_url) el.innerHTML = `<img src="${user.photo_url}" alt="avatar" />`;
+      else if (user?.first_name) el.textContent = ((user.first_name[0] || "") + (user.last_name?.[0] || "")).toUpperCase() || "TG";
+    };
+    fillAvatar(document.getElementById("avatar"));
+    fillAvatar(document.getElementById("profileAvatarBig"));
+    if (user) {
+      document.getElementById("profileName").textContent = [user.first_name, user.last_name].filter(Boolean).join(" ") || "Игрок";
+      document.getElementById("profileHandle").textContent = user.username ? "@" + user.username : "ID: " + user.id;
+    }
+
+    const FREE_CASE_COOLDOWN = 24 * 60 * 60 * 1000;
+
+    let s = { balance: 0, inventory: {}, tasks: {}, referrals: [], last_free_case: 0, last_daily: 0, promo_used: false };
+    let selectedCase = "free", mult = 1, turbo = false, spinning = false, currentLoot = [];
+
+    const showLoading = (text) => {
+      document.getElementById("loadingText").textContent = text || "Загрузка...";
+      document.getElementById("loadingOverlay").classList.add("show");
+    };
+    const hideLoading = () => document.getElementById("loadingOverlay").classList.remove("show");
+
+    const loadUser = async () => {
+      try {
+        const data = await API.user();
+        s = { ...s, ...data };
+        renderAll();
+      } catch (e) {
+        console.error("Ошибка загрузки:", e);
+        tg?.showPopup({ title: 'Ошибка', message: 'Не удалось загрузить данные. Проверь интернет.', buttons: [{ type: 'ok' }] });
+      }
+    };
+
+    const switchTab = (tab) => {
+      if (spinning) return;
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + tab).classList.add("active");
+      const navKey = tab === "case-detail" ? "cases" : tab;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === navKey));
+      renderAll();
+    };
+
+    const openCaseTab = (key) => { selectedCase = key; switchTab("case-detail"); buildLanes(); renderAll(); };
+
+    const donate = () => { tg?.openTelegramLink('https://t.me/higrc'); };
+
+    const doDaily = async () => {
+      try {
+        const r = await API.daily();
+        s.balance = r.balance;
+        s.last_daily = Date.now();
+        playSound('win');
+        renderAll();
+        tg?.showPopup({ title: 'Успех!', message: '+100 ⭐', buttons: [{ type: 'ok' }] });
+      } catch (e) {
+        tg?.showPopup({ title: 'Ошибка', message: e.message, buttons: [{ type: 'ok' }] });
+      }
+    };
+
+    const doTaskClick = async (taskId) => {
+      const task = TASKS.find(t => t.id === taskId);
+      if (!task) return;
+      if (s.tasks[taskId]?.status === 'done' || s.tasks[taskId]?.status === 'pending') return;
+      tg?.openTelegramLink(task.link);
+      s.tasks[taskId] = { status: 'pending' };
+      renderTasks();
+      setTimeout(async () => {
+        if (s.tasks[taskId]?.status !== 'pending') return;
+        try {
+          const r = await API.checkTask(taskId);
+          s.tasks[taskId] = { status: 'done' };
+          s.balance = r.balance;
+          playSound('win');
+          renderAll();
+          tg?.showPopup({ title: '✅ Готово!', message: `+${r.reward} ⭐`, buttons: [{ type: 'ok' }] });
+        } catch (e) {
+          s.tasks[taskId] = { status: 'todo' };
+          renderTasks();
+          tg?.showPopup({ title: '❌ Не выполнено', message: e.message, buttons: [{ type: 'ok' }] });
+        }
+      }, 4000);
+    };
+
+    const renderTasks = () => {
+      const list = document.getElementById("tasksList");
+      const doneCount = TASKS.filter(t => s.tasks[t.id]?.status === 'done').length;
+      document.getElementById("tasksProgressTotal").textContent = `${doneCount}/${TASKS.length}`;
+      list.innerHTML = TASKS.map(task => {
+        const status = s.tasks[task.id]?.status || 'todo';
+        const isDone = status === 'done';
+        const isPending = status === 'pending';
+        const cls = isDone ? 'done' : (isPending ? 'pending' : '');
+        const countText = isDone ? '1/1' : (isPending ? '...' : '0/1');
+        const arrowText = isDone ? '<span class="task-check">✓</span>' : '<span class="task-arrow">›</span>';
+        const iconContent = isDone ? '✅' : (isPending ? '⏳' : task.icon);
+        const barWidth = isDone ? 100 : (isPending ? 50 : 0);
+        const clickable = !isDone && !isPending;
+        return `
+          <div class="task-card ${cls}" ${clickable ? `onclick="doTaskClick('${task.id}')"` : ''}>
+            <div class="task-icon">${iconContent}</div>
+            <div class="task-body">
+              <div class="task-name">${task.name} ${arrowText}</div>
+              <div class="task-progress-row">
+                <div class="task-bar"><div class="task-bar-fill" style="width:${barWidth}%"></div></div>
+                <div class="task-count">${countText}</div>
+              </div>
+            </div>
+            <div class="task-reward">
+              <span class="task-reward-star">⭐</span><span>${task.reward}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    const copyRefLink = () => {
+      const refLink = `https://t.me/TopUpGo111_bot?start=ref_${user?.id || '123'}`;
+      navigator.clipboard.writeText(refLink).then(() => {
+        tg?.showPopup({ title: 'Скопировано!', message: 'Ссылка для приглашения друзей скопирована.', buttons: [{ type: 'ok' }] });
+      });
+    };
+
+    const applyPromo = async () => {
+      const code = document.getElementById("promoInput").value.trim();
+      try {
+        const r = await API.promo(code);
+        s.balance = r.balance;
+        s.promo_used = true;
+        playSound('win');
+        renderAll();
+        tg?.showPopup({ title: 'Успех!', message: '+50 ⭐', buttons: [{ type: 'ok' }] });
+      } catch (e) {
+        tg?.showPopup({ title: 'Ошибка', message: e.message, buttons: [{ type: 'ok' }] });
+      }
+    };
+
+    const getFreeCaseStatus = () => {
+      const timeSince = Date.now() - s.last_free_case;
+      const locked = timeSince < FREE_CASE_COOLDOWN;
+      const remaining = locked ? FREE_CASE_COOLDOWN - timeSince : 0;
+      const hours = Math.floor(remaining / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+      return { locked, remaining, hours, minutes, seconds };
+    };
+
+    const formatTime = (h, m, sec) => `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+
+    const renderCasesList = () => {
+      const freeStatus = getFreeCaseStatus();
+      const freeIcon = freeStatus.locked ? '⏰' : '🎁';
+      const freeText = freeStatus.locked ? 'LOCKED' : 'FREE';
+      const freePriceText = freeStatus.locked ? `${freeStatus.hours}ч ${freeStatus.minutes}м` : '0 ⭐';
+      const freePriceClass = freeStatus.locked ? 'case-price-pill locked' : 'case-price-pill';
+
+      document.getElementById("casesList").innerHTML = `
+        <div class="case-card" onclick="openCaseTab('free')">
+          <div class="case-thumb">
+            <div class="sticker-bg-shape" style="${freeStatus.locked ? 'background: conic-gradient(from 180deg at 50% 50%, rgba(245, 158, 11, 0.25), transparent, rgba(239, 68, 68, 0.25));' : ''}"></div>
+            <div class="sticker-emoji">${freeIcon}</div>
+            <div class="sticker-text">${freeText}</div>
+          </div>
+          <div class="case-footer">
+            <div class="case-title">Ежедневный</div>
+            <div class="${freePriceClass}">${freePriceText}</div>
+          </div>
+        </div>
+        <div class="case-card" onclick="openCaseTab('paid')">
+          <div class="case-thumb">
+            <div class="sticker-bg-shape" style="background: conic-gradient(from 180deg at 50% 50%, rgba(250, 204, 21, 0.25), transparent, rgba(239, 68, 68, 0.25));"></div>
+            <div class="sticker-emoji">💎</div>
+            <div class="sticker-text">PREMIUM</div>
+          </div>
+          <div class="case-footer">
+            <div class="case-title">Премиум</div>
+            <div class="case-price-pill">5 ⭐</div>
+          </div>
+        </div>
+      `;
+    };
+
+    const buildLanes = () => {
+      const c = CASES[selectedCase];
+      const wrap = document.getElementById("lanesWrap");
+      wrap.innerHTML = "";
+      for (let i = 0; i < mult; i++) {
+        const lane = document.createElement("div");
+        lane.className = "lane-box";
+        lane.innerHTML = `<div class="lane-pointer-top"></div><div class="lane-pointer-bottom"></div><div class="lane-track" id="track-${i}"></div>`;
+        wrap.appendChild(lane);
+        const track = lane.querySelector(".lane-track");
+        track.innerHTML = Array.from({ length: 14 }, () => {
+          const d = c.drops[Math.floor(Math.random() * c.drops.length)];
+          return `<div class="lane-item"><div class="lane-emoji">${d.emoji}</div><div class="lane-label">${d.name}</div></div>`;
+        }).join("");
+      }
+    };
+
+    const setMult = (val, btn) => {
+      if (spinning) return;
+      mult = val;
+      document.querySelectorAll(".mult-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      buildLanes();
+      renderAll();
+    };
+
+    const toggleTurbo = () => {
+      turbo = !turbo;
+      document.getElementById("turboBtn").classList.toggle("active", turbo);
+    };
+
+    const animateLanes = (winners) => new Promise(resolve => {
+      const duration = turbo ? 360 : 1850;
+      const boxWidth = document.querySelector(".lane-box")?.clientWidth || 320;
+      const itemWidth = 82;
+      const winIndex = 27;
+      const targetOffset = (winIndex * itemWidth) - (boxWidth / 2) + (itemWidth / 2);
+      const c = CASES[selectedCase];
+
+      winners.forEach((winner, idx) => {
+        const track = document.getElementById(`track-${idx}`);
+        if (!track) return;
+        const items = [];
+        for (let i = 0; i < 34; i++) {
+          const d = i === winIndex ? winner : c.drops[Math.floor(Math.random() * c.drops.length)];
+          items.push(`<div class="lane-item"><div class="lane-emoji">${d.emoji}</div><div class="lane-label">${d.name}</div></div>`);
+        }
+        track.style.transition = "none";
+        track.style.transform = "translateX(0px)";
+        track.innerHTML = items.join("");
+        requestAnimationFrame(() => {
+          track.style.transition = `transform ${duration}ms cubic-bezier(0.12, 0.85, 0.22, 1)`;
+          track.style.transform = `translateX(-${targetOffset}px)`;
+          if (!turbo) {
+            let t = 0;
+            const int = setInterval(() => { t++; playSound('tick'); if (t > 15) clearInterval(int); }, duration / 20);
+          }
+        });
+      });
+      setTimeout(resolve, duration + 120);
+    });
+
+    const openCasesSimultaneously = async () => {
+      if (spinning) return;
+      spinning = true;
+      renderAll();
+      try {
+        const r = await API.openCase(selectedCase, mult);
+        const winners = r.loot.map(l => ({
+          name: l.name, emoji: l.emoji, giftKey: l.giftKey, stars: l.stars, sell: l.sell
+        }));
+        await animateLanes(winners);
+        s.balance = r.balance;
+        s.inventory = r.inventory || s.inventory;
+        if (selectedCase === 'free') s.last_free_case = Date.now();
+        currentLoot = r.loot.map((l, i) => ({ ...l, uid: i + "_" + Date.now(), sold: false }));
+        playSound('win');
+        spinning = false;
+        renderAll();
+        openLootOverlay();
+      } catch (e) {
+        spinning = false;
+        renderAll();
+        tg?.showPopup({ title: '❌ Ошибка', message: e.message, buttons: [{ type: 'ok' }] });
+      }
+    };
+
+    const openLootOverlay = () => { renderLootOverlay(); document.getElementById("lootOverlay").classList.add("open"); };
+    const closeLootOverlay = () => { document.getElementById("lootOverlay").classList.remove("open"); };
+    const closeLootOnBackdrop = (e) => { if (e.target.id === "lootOverlay") closeLootOverlay(); };
+
+    const sellLootItem = async (uid) => {
+      const item = currentLoot.find(x => x.uid === uid);
+      if (!item || item.sold) return;
+      try {
+        if (item.giftKey) {
+          const r = await API.sellItem(item.giftKey, item.sell);
+          s.balance = r.balance;
+          s.inventory = r.inventory || s.inventory;
+        } else {
+          // Звёзды уже начислены сервером при открытии
+        }
+        item.sold = true;
+        playSound('sell');
+        renderAll();
+        renderLootOverlay();
+      } catch (e) {
+        tg?.showPopup({ title: 'Ошибка', message: e.message, buttons: [{ type: 'ok' }] });
+      }
+    };
+
+    const sellAllLoot = async () => {
+      for (const item of currentLoot) {
+        if (!item.sold) await sellLootItem(item.uid);
+      }
+      closeLootOverlay();
+    };
+
+    const renderLootOverlay = () => {
+      const list = document.getElementById("lootList");
+      const unsoldTotal = currentLoot.filter(x => !x.sold).reduce((sum, x) => sum + x.sell, 0);
+      document.getElementById("lootTotal").textContent = `Общая стоимость: ${unsoldTotal} ⭐`;
+      document.getElementById("sellAllBtn").disabled = unsoldTotal === 0;
+      list.innerHTML = currentLoot.map(item => `
+        <div class="loot-row">
+          <div class="loot-left">
+            <span style="font-size:28px;">${item.emoji}</span>
+            <div>
+              <div style="font-size:14px;font-weight:900;">${item.name}</div>
+              <div style="font-size:12px;color:#fde047;">${item.sold ? "Продано" : `Цена: ${item.sell} ⭐`}</div>
+            </div>
+          </div>
+          <button class="btn-sell" ${item.sold ? "disabled" : ""} onclick="sellLootItem('${item.uid}')">Продать</button>
+        </div>
+      `).join("");
+    };
+
+    const sellInventoryGift = async (key) => {
+      const g = GIFTS[key];
+      try {
+        const r = await API.sellItem(key, g.sell);
+        s.balance = r.balance;
+        s.inventory = r.inventory || s.inventory;
+        playSound('sell');
+        renderAll();
+      } catch (e) {
+        tg?.showPopup({ title: 'Ошибка', message: e.message, buttons: [{ type: 'ok' }] });
+      }
+    };
+
+    const sellAllInventory = async () => {
+      const entries = Object.entries(s.inventory).filter(([, count]) => count > 0);
+      if (!entries.length) return;
+      if (!confirm("Точно продать все?")) return;
+      try {
+        const r = await API.sellAll();
+        s.inventory = {};
+        s.balance = r.balance;
+        playSound('sell');
+        renderAll();
+        tg?.showPopup({ title: '💰 Продано!', message: `+${r.sold} ⭐`, buttons: [{ type: 'ok' }] });
+      } catch (e) {
+        tg?.showPopup({ title: 'Ошибка', message: e.message, buttons: [{ type: 'ok' }] });
+      }
+    };
+
+    const renderAll = () => {
+      const c = CASES[selectedCase];
+      document.getElementById("bal").textContent = s.balance;
+      document.getElementById("profileBal").textContent = s.balance;
+      document.getElementById("caseMiniIcon").textContent = c.icon;
+      document.getElementById("caseBoxTitle").textContent = c.name;
+
+      const btn = document.getElementById("openMainBtn");
+      if (c.daily) {
+        const status = getFreeCaseStatus();
+        if (status.locked) {
+          btn.textContent = `⏰ Доступно через ${formatTime(status.hours, status.minutes, status.seconds)}`;
+          btn.disabled = true;
+          btn.classList.add('locked');
+        } else {
+          btn.textContent = spinning ? "Открываем..." : `Открыть бесплатно`;
+          btn.disabled = spinning;
+          btn.classList.remove('locked');
+        }
+      } else {
+        btn.textContent = spinning ? "Открываем..." : `Открыть за ${c.price * mult} ⭐`;
+        btn.disabled = spinning;
+        btn.classList.remove('locked');
+      }
+
+      document.getElementById("dailyBtn").disabled = Date.now() - s.last_daily < 86400000;
+
+      document.getElementById("dropsGrid").innerHTML = c.drops.map(d => `
+        <div class="drop-card">
+          <div class="drop-emoji">${d.emoji}</div>
+          <div class="drop-name">${d.name}</div>
+          <div class="drop-meta">${d.sell} ⭐</div>
+          <div class="drop-chance">${d.chance}%</div>
+        </div>
+      `).join("");
+
+      const invEntries = Object.entries(s.inventory).filter(([, count]) => count > 0);
+      const invGrid = document.getElementById("profileInvGrid");
+      document.getElementById("invSellAllBtn").disabled = invEntries.length === 0;
+      if (!invEntries.length) {
+        invGrid.innerHTML = `<div class="card" style="grid-column:1/-1;margin:0;color:#94a3b8;font-size:13px;">Инвентарь пуст</div>`;
+      } else {
+        invGrid.innerHTML = invEntries.map(([key, count]) => {
+          const g = GIFTS[key];
+          return `
+            <div class="inv-card">
+              <div style="font-size:32px;line-height:1;">${g.emoji}</div>
+              <div style="font-size:11px;font-weight:900;line-height:1.15;">${g.name} ×${count}</div>
+              <button class="btn-sell" style="width:100%;" onclick="sellInventoryGift('${key}')">${g.sell} ⭐</button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("refCount").textContent = (s.referrals || []).length;
+      const refList = document.getElementById("refList");
+      if (!s.referrals || s.referrals.length === 0) {
+        refList.innerHTML = `<div style="font-size:11px;color:#64748b;text-align:center;padding:8px;">Пока никто не приглашён</div>`;
+      } else {
+        refList.innerHTML = s.referrals.map(ref => {
+          const date = new Date(ref.date);
+          const dateStr = `${date.getDate().toString().padStart(2,'0')}.${(date.getMonth()+1).toString().padStart(2,'0')}.${date.getFullYear()}`;
+          return `
+            <div class="ref-item">
+              <span class="ref-item-name">${ref.username || 'Friend'}</span>
+              <span class="ref-item-date">${dateStr}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      renderCasesList();
+      renderTasks();
+    };
+
+    setInterval(() => {
+      if (document.getElementById("page-cases").classList.contains("active") || 
+          (document.getElementById("page-case-detail").classList.contains("active") && selectedCase === 'free')) {
+        renderCasesList();
+        if (selectedCase === 'free') {
+          const status = getFreeCaseStatus();
+          const btn = document.getElementById("openMainBtn");
+          if (status.locked) {
+            btn.textContent = `⏰ Доступно через ${formatTime(status.hours, status.minutes, status.seconds)}`;
+            btn.disabled = true;
+            btn.classList.add('locked');
+          }
+        }
+      }
+    }, 1000);
+
+    loadUser();
   </script>
 </body>
 </html>
