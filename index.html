@@ -11,9 +11,11 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "VAG Rounded Black", "VAG Rounded Std", "VAG Rounded", "Nunito", -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #0d101d; color: #fff; padding: 12px 12px 115px; min-height: 100vh; overflow-x: hidden; }
+    
     .splash { position: fixed; inset: 0; background: #0d101d; display: flex; align-items: center; justify-content: center; z-index: 9999; transition: opacity 0.4s ease, visibility 0.4s ease; }
     .splash.hide { opacity: 0; visibility: hidden; }
     .splash .logo { font-size: 46px; letter-spacing: -1px; }
+    
     .header { display: flex; align-items: center; justify-content: space-between; background: #161b30; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 18px; padding: 10px 12px; margin-bottom: 12px; gap: 8px; }
     .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo { font-size: 20px; font-weight: 900; letter-spacing: -0.5px; white-space: nowrap; line-height: 1; }
@@ -24,21 +26,78 @@
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
     .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .balance-pill { display: flex; align-items: center; gap: 5px; background: #222946; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 6px 10px; font-size: 13px; font-weight: 900; }
-    .donate-btn { border: 0; border-radius: 999px; padding: 8px 13px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+    
+    .donate-btn { border: 0; border-radius: 999px; padding: 8px 13px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); transition: transform 0.1s; }
+    .donate-btn:active { transform: scale(0.95); }
+    
     .avatar { width: 34px; height: 34px; border-radius: 50%; background: #e879f9; color: #fff; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; border: 2px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    
     .page { display: none; }
     .page.active { display: block; animation: fadeIn 0.3s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
     .card { background: #1a2038; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 18px; padding: 16px; margin-bottom: 12px; text-align: center; }
-    .cases-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .case-card { background: #1b2036; border: 2px solid rgba(148, 163, 184, 0.16); border-radius: 20px; overflow: hidden; cursor: pointer; transition: transform 0.15s ease, border-color 0.2s ease; }
-    .case-card:active { transform: scale(0.97); }
-    .case-card:hover { border-color: #7c6cff; }
-    .case-thumb { width: 100%; aspect-ratio: 1 / 1; background: radial-gradient(circle at 50% 35%, #2f3863, #141829); display: flex; align-items: center; justify-content: center; font-size: 64px; }
-    .case-footer { padding: 10px 8px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .case-title { font-size: 14px; font-weight: 900; }
-    .case-price-pill { background: #6f63ff; color: #fff; border-radius: 999px; padding: 4px 14px; font-size: 12px; font-weight: 900; }
+    .cases-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    
+    /* СТИКЕРНЫЙ ДИЗАЙН КЕЙСОВ */
+    .case-card { 
+      background: #1b2036; 
+      border: 2px solid rgba(148, 163, 184, 0.16); 
+      border-radius: 24px; 
+      overflow: hidden; 
+      cursor: pointer; 
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; 
+    }
+    .case-card:active { transform: scale(0.96); }
+    .case-card:hover { border-color: #7c6cff; box-shadow: 0 8px 24px rgba(124, 108, 255, 0.2); }
+    
+    .case-thumb { 
+      width: 100%; 
+      aspect-ratio: 1 / 1; 
+      background: radial-gradient(circle at 50% 40%, #2f3863, #141829); 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      justify-content: center; 
+      position: relative; 
+      overflow: hidden;
+    }
+    .sticker-bg-shape {
+      position: absolute;
+      width: 140%;
+      height: 140%;
+      background: conic-gradient(from 180deg at 50% 50%, rgba(111, 99, 255, 0.25), transparent, rgba(34, 211, 238, 0.25));
+      border-radius: 50%;
+      filter: blur(24px);
+      animation: spin 12s linear infinite;
+    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    
+    .sticker-emoji { 
+      font-size: 76px; 
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)); 
+      animation: float 3s ease-in-out infinite; 
+      z-index: 2; 
+      line-height: 1;
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+    
+    .sticker-text {
+      font-size: 16px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.9);
+      margin-top: 8px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      z-index: 2;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    
+    .case-footer { padding: 12px 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .case-title { font-size: 15px; font-weight: 900; }
+    .case-price-pill { background: #6f63ff; color: #fff; border-radius: 999px; padding: 5px 16px; font-size: 13px; font-weight: 900; box-shadow: 0 4px 12px rgba(111, 99, 255, 0.3); }
+
     .back-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(148, 163, 184, 0.25); background: #1a2038; color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 900; cursor: pointer; margin-bottom: 10px; }
     .case-box { background: #1b2036; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 22px; padding: 14px; margin-bottom: 14px; }
     .case-box-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
@@ -59,6 +118,7 @@
     .mult-btn, .turbo-btn { height: 38px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.25); background: #242b47; color: #cbd5e1; font-size: 13px; font-weight: 900; cursor: pointer; }
     .mult-btn.active { background: #6f63ff; border-color: #9f96ff; color: #fff; }
     .turbo-btn.active { background: linear-gradient(135deg, #f59e0b, #ef4444); border-color: transparent; color: #fff; }
+    
     .overlay-backdrop { position: fixed; inset: 0; background: rgba(5, 8, 18, 0.84); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1200; }
     .overlay-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
     .loot-frame { width: 100%; max-width: 410px; max-height: 86vh; overflow-y: auto; background: #171c32; border: 1px solid rgba(167, 139, 250, 0.45); border-radius: 24px; padding: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7); }
@@ -73,6 +133,7 @@
     .btn-sell-all { border: 0; border-radius: 14px; padding: 12px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; }
     .btn-sell-all:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-keep { border: 0; border-radius: 14px; padding: 12px; background: #2b3461; color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; }
+    
     .section-heading { text-align: center; font-size: 20px; font-weight: 900; margin: 10px 0 12px; }
     .drops-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .drop-card { background: linear-gradient(180deg, #3c347a, #21274a); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 16px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
@@ -80,6 +141,7 @@
     .drop-name { font-size: 11px; font-weight: 900; line-height: 1.2; }
     .drop-meta { font-size: 11px; font-weight: 900; color: #fde047; }
     .drop-chance { font-size: 10px; color: #93c5fd; font-weight: 800; }
+    
     .profile-card { background: #1a2038; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 22px; padding: 16px; margin-bottom: 12px; }
     .profile-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .profile-avatar-big { width: 58px; height: 58px; border-radius: 50%; background: #e879f9; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; }
@@ -94,6 +156,7 @@
     .inv-sell-all-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .inv-card { background: linear-gradient(180deg, #3c347a, #1d2342); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 16px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; }
+    
     .bottom-nav-wrap { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: calc(100% - 24px); max-width: 420px; z-index: 100; }
     .snow-cap { position: absolute; top: -15px; left: 24px; right: 24px; height: 20px; pointer-events: none; z-index: 2; }
     .bottom-nav { position: relative; display: flex; background: rgba(38, 43, 74, 0.96); border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 999px; padding: 5px; backdrop-filter: blur(8px); }
@@ -114,7 +177,8 @@
     </div>
     <div class="header-right">
       <div class="balance-pill"><span>⭐</span><span id="bal">100</span></div>
-      <button class="donate-btn" onclick="donate()">Пополнить</button>
+      <!-- !!! ЗАМЕНИТЕ 'ВАШ_ЮЗЕРНЕЙМ' НИЖЕ НА ВАШ РЕАЛЬНЫЙ НИК В TELEGRAM (например, t.me/durov) !!! -->
+      <button class="donate-btn" onclick="donate()">Пожертвовать</button>
       <div class="avatar" id="avatar" onclick="switchTab('profile')">PM</div>
     </div>
   </header>
@@ -129,15 +193,26 @@
 
     <section class="page" id="page-cases">
       <div class="cases-row">
+        <!-- КЕЙС 1: СТИКЕРНЫЙ ДИЗАЙН -->
         <div class="case-card" onclick="openCaseTab('free')">
-          <div class="case-thumb">🎁</div>
+          <div class="case-thumb">
+            <div class="sticker-bg-shape"></div>
+            <div class="sticker-emoji">🎁</div>
+            <div class="sticker-text">FREE</div>
+          </div>
           <div class="case-footer">
             <div class="case-title">Стартовый</div>
             <div class="case-price-pill">0 ⭐</div>
           </div>
         </div>
+
+        <!-- КЕЙС 2: СТИКЕРНЫЙ ДИЗАЙН -->
         <div class="case-card" onclick="openCaseTab('paid')">
-          <div class="case-thumb">🌟</div>
+          <div class="case-thumb">
+            <div class="sticker-bg-shape" style="background: conic-gradient(from 180deg at 50% 50%, rgba(250, 204, 21, 0.25), transparent, rgba(239, 68, 68, 0.25));"></div>
+            <div class="sticker-emoji">💎</div>
+            <div class="sticker-text">PREMIUM</div>
+          </div>
           <div class="case-footer">
             <div class="case-title">Премиум</div>
             <div class="case-price-pill">5 ⭐</div>
@@ -250,7 +325,7 @@
   </div>
 
   <script>
-    // --- АУДИО СИСТЕМА (Web Audio API, без внешних файлов) ---
+    // --- АУДИО СИСТЕМА (Web Audio API) ---
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const playSound = (type) => {
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -312,7 +387,7 @@
         ]
       },
       paid: {
-        name: "Премиум", icon: "🌟", price: 5,
+        name: "Премиум", icon: "💎", price: 5,
         drops: [
           { id: "heart", name: "Сердечко", emoji: "💝", chance: 15, giftKey: "heart", sell: 5 },
           { id: "bear", name: "Мишка", emoji: "🧸", chance: 14, giftKey: "bear", sell: 10 },
@@ -338,14 +413,11 @@
       document.getElementById("profileHandle").textContent = user.username ? "@" + user.username : "ID: " + user.id;
     }
 
-    // Простая защита от дурака (хеширование состояния)
     const getState = () => {
       const raw = localStorage.getItem("topupgo_v7");
       if (!raw) return { bal: 100, last: 0, done: false, gifts: {}, promoUsed: false, taskChecked: false };
-      try {
-        const parsed = JSON.parse(raw);
-        return parsed;
-      } catch { return { bal: 100, last: 0, done: false, gifts: {}, promoUsed: false, taskChecked: false }; }
+      try { return JSON.parse(raw); } 
+      catch { return { bal: 100, last: 0, done: false, gifts: {}, promoUsed: false, taskChecked: false }; }
     };
 
     let s = getState();
@@ -369,9 +441,9 @@
 
     const openCaseTab = (key) => { selectedCase = key; switchTab("case-detail"); buildLanes(); renderAll(); };
     
+    // !!! ЗАМЕНИТЕ 'ВАШ_ЮЗЕРНЕЙМ' НИЖЕ НА ВАШ РЕАЛЬНЫЙ ЮЗЕРНЕЙМ !!!
     const donate = () => {
-      // Имитация открытия Telegram Stars или реального поп-апа
-      tg?.showPopup({ title: 'Пополнение', message: 'Раздел пополнения через Telegram Stars скоро будет доступен!', buttons: [{ type: 'ok' }] });
+      tg?.openTelegramLink('https://t.me/higrc'); 
     };
 
     const doDaily = () => {
@@ -382,9 +454,7 @@
 
     const doTask = () => {
       if (s.taskChecked) return;
-      // Открываем канал (замените ссылку на свою)
-      tg?.openTelegramLink('https://t.me/durov'); 
-      // Имитация проверки через 3 секунды
+      tg?.openTelegramLink('https://t.me/durov'); // Замени на ссылку своего канала
       const btn = document.getElementById("taskBtn");
       btn.textContent = "Проверяем подписку...";
       btn.disabled = true;
@@ -474,7 +544,7 @@
       const totalItems = 34;
       const winIndex = 27;
       const boxWidth = document.querySelector(".lane-box")?.clientWidth || 320;
-      const itemWidth = 82; // 74px + 8px gap
+      const itemWidth = 82;
       const targetOffset = (winIndex * itemWidth) - (boxWidth / 2) + (itemWidth / 2);
 
       winners.forEach((winner, idx) => {
@@ -492,7 +562,6 @@
           track.style.transition = `transform ${duration}ms cubic-bezier(0.12, 0.85, 0.22, 1)`;
           track.style.transform = `translateX(-${targetOffset}px)`;
           
-          // Звук тиканья во время прокрутки
           if (!turbo) {
             let ticks = 0;
             const tickInterval = setInterval(() => {
