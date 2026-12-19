@@ -93,10 +93,10 @@
     .profile-avatar-big { width: 58px; height: 58px; border-radius: 50%; background: #e879f9; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; }
     .profile-avatar-big img { width: 100%; height: 100%; object-fit: cover; }
     .profile-balance-box { text-align: center; border-top: 1px solid rgba(148, 163, 184, 0.14); padding-top: 12px; }
-    .promo-card, .ref-card { background: #1e2444; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 20px; padding: 14px; margin-bottom: 12px; }
-    .promo-row, .ref-row { display: flex; gap: 8px; margin-top: 10px; }
+    .promo-card { background: #1e2444; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 20px; padding: 14px; margin-bottom: 12px; }
+    .promo-row { display: flex; gap: 8px; margin-top: 10px; }
     .promo-input { flex: 1; background: #111526; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px; padding: 10px 12px; color: #fff; font-size: 14px; outline: none; }
-    .promo-btn, .ref-btn { border: 0; border-radius: 12px; padding: 0 16px; background: #6f63ff; color: #fff; font-weight: 900; cursor: pointer; white-space: nowrap; }
+    .promo-btn { border: 0; border-radius: 12px; padding: 0 16px; background: #6f63ff; color: #fff; font-weight: 900; cursor: pointer; white-space: nowrap; }
     .inv-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px; }
     .inv-sell-all-btn { border: 0; border-radius: 999px; padding: 7px 14px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap; }
     .inv-sell-all-btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -110,7 +110,7 @@
     .tasks-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding: 0 4px; }
     .tasks-title { font-size: 20px; font-weight: 900; }
     .tasks-progress-total { font-size: 13px; font-weight: 900; color: #22d3ee; background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.3); padding: 4px 10px; border-radius: 999px; }
-    .task-card { display: flex; align-items: center; gap: 12px; background: #1a2038; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 18px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease; position: relative; overflow: hidden; }
+    .task-card { display: flex; align-items: center; gap: 12px; background: #1a2038; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 18px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease; }
     .task-card:active { transform: scale(0.98); }
     .task-card.done { background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(34, 197, 94, 0.04)); border-color: rgba(34, 197, 94, 0.35); cursor: default; }
     .task-card.pending { border-color: rgba(250, 204, 21, 0.4); }
@@ -132,25 +132,11 @@
     .task-reward { display: flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 900; color: #fde047; flex-shrink: 0; }
     .task-reward-star { font-size: 18px; filter: drop-shadow(0 2px 6px rgba(253, 224, 71, 0.5)); }
     .task-check { color: #22c55e; font-size: 18px; font-weight: 900; }
-    .ref-info { font-size: 11px; color: #64748b; margin-top: 6px; line-height: 1.4; }
-    .ref-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
-    .ref-item { display: flex; align-items: center; justify-content: space-between; background: #111526; border-radius: 10px; padding: 8px 12px; font-size: 12px; }
-    .ref-item-name { color: #22d3ee; font-weight: 900; }
-    .ref-item-date { color: #64748b; font-size: 10px; }
-    .loading-overlay { position: fixed; inset: 0; background: rgba(5, 8, 18, 0.85); display: none; align-items: center; justify-content: center; z-index: 2000; flex-direction: column; gap: 12px; }
-    .loading-overlay.show { display: flex; }
-    .spinner { width: 48px; height: 48px; border: 4px solid rgba(111, 99, 255, 0.2); border-top-color: #6f63ff; border-radius: 50%; animation: spin 0.8s linear infinite; }
-    .loading-text { font-size: 14px; font-weight: 900; color: #cbd5e1; }
   </style>
 </head>
 <body>
   <div class="splash" id="splash">
     <div class="logo"><span class="logo-top">TopUp</span><span class="logo-go">Go</span></div>
-  </div>
-
-  <div class="loading-overlay" id="loadingOverlay">
-    <div class="spinner"></div>
-    <div class="loading-text" id="loadingText">Загрузка...</div>
   </div>
 
   <header class="header">
@@ -159,7 +145,7 @@
       <div class="online-badge"><span class="online-dot"></span><span id="online">1</span></div>
     </div>
     <div class="header-right">
-      <div class="balance-pill"><span>⭐</span><span id="bal">0</span></div>
+      <div class="balance-pill"><span>⭐</span><span id="bal">100</span></div>
       <button class="donate-btn" onclick="donate()">Пожертвовать</button>
       <div class="avatar" id="avatar" onclick="switchTab('profile')">PM</div>
     </div>
@@ -228,16 +214,7 @@
         </div>
         <div class="profile-balance-box">
           <div style="font-size:13px;color:#cbd5e1;">Баланс</div>
-          <div style="font-size:28px;font-weight:900;margin-top:4px;">⭐ <span id="profileBal">0</span></div>
-        </div>
-      </div>
-
-      <div class="ref-card">
-        <div style="font-size:15px;font-weight:900;">👥 Мои рефералы</div>
-        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">Приглашено друзей: <span id="refCount" style="color:#22d3ee;font-weight:900;">0</span></div>
-        <div class="ref-list" id="refList"></div>
-        <div class="ref-row">
-          <button class="ref-btn" style="flex:1;" onclick="copyRefLink()">Скопировать ссылку</button>
+          <div style="font-size:28px;font-weight:900;margin-top:4px;">⭐ <span id="profileBal">100</span></div>
         </div>
       </div>
 
@@ -282,35 +259,6 @@
   </div>
 
   <script>
-    // ==================== API КОНФИГ ====================
-    // !!! ЗАМЕНИ НА СВОЙ HTTPS URL ПОСЛЕ ЗАПУСКА СЕРВЕРА !!!
-    const API_BASE = "https://550e6964ddf33b.app.lhr.life";
-
-    const API = {
-      async get(path, method = "GET", body = null) {
-        const initData = window.Telegram?.WebApp?.initData || "";
-        const res = await fetch(API_BASE + path, {
-          method,
-          headers: {
-            "Content-Type": "application/json",
-            "x-telegram-init-data": initData
-          },
-          body: body ? JSON.stringify(body) : null
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.detail || "Ошибка сервера");
-        return data;
-      },
-      user: () => API.get("/api/user"),
-      openCase: (case_key, mult) => API.get("/api/open-case", "POST", { case_key, mult }),
-      sellItem: (item_key, sell) => API.get("/api/sell-item", "POST", { item_key, sell }),
-      sellAll: () => API.get("/api/sell-all", "POST"),
-      daily: () => API.get("/api/daily", "POST"),
-      checkTask: (task_id) => API.get("/api/check-task", "POST", { task_id }),
-      promo: (code) => API.get("/api/promo", "POST", { code }),
-    };
-
-    // ==================== ЗВУКИ ====================
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const playSound = (type) => {
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -403,24 +351,15 @@
 
     const FREE_CASE_COOLDOWN = 24 * 60 * 60 * 1000;
 
-    let s = { balance: 0, inventory: {}, tasks: {}, referrals: [], last_free_case: 0, last_daily: 0, promo_used: false };
+    let s = JSON.parse(localStorage.getItem("topupgo_v10") || '{"bal":100,"last":0,"done":false,"gifts":{},"promoUsed":false,"lastFreeCase":0,"tasks":{}}');
+    if (!s.gifts) s.gifts = {};
+    if (!s.tasks) s.tasks = {};
+
     let selectedCase = "free", mult = 1, turbo = false, spinning = false, currentLoot = [];
 
-    const showLoading = (text) => {
-      document.getElementById("loadingText").textContent = text || "Загрузка...";
-      document.getElementById("loadingOverlay").classList.add("show");
-    };
-    const hideLoading = () => document.getElementById("loadingOverlay").classList.remove("show");
-
-    const loadUser = async () => {
-      try {
-        const data = await API.user();
-        s = { ...s, ...data };
-        renderAll();
-      } catch (e) {
-        console.error("Ошибка загрузки:", e);
-        tg?.showPopup({ title: 'Ошибка', message: 'Не удалось загрузить данные. Проверь интернет.', buttons: [{ type: 'ok' }] });
-      }
+    const save = () => {
+      localStorage.setItem("topupgo_v10", JSON.stringify(s));
+      renderAll();
     };
 
     const switchTab = (tab) => {
@@ -436,49 +375,37 @@
 
     const donate = () => { tg?.openTelegramLink('https://t.me/higrc'); };
 
-    const doDaily = async () => {
-      try {
-        const r = await API.daily();
-        s.balance = r.balance;
-        s.last_daily = Date.now();
-        playSound('win');
-        renderAll();
-        tg?.showPopup({ title: 'Успех!', message: '+100 ⭐', buttons: [{ type: 'ok' }] });
-      } catch (e) {
-        tg?.showPopup({ title: 'Ошибка', message: e.message, buttons: [{ type: 'ok' }] });
-      }
+    const doDaily = () => {
+      if (Date.now() - s.last < 86400000) return;
+      s.bal += 100; s.last = Date.now(); playSound('win'); save();
+      tg?.showPopup({ title: 'Успех!', message: 'Вы получили 100 ⭐', buttons: [{ type: 'ok' }] });
     };
 
-    const doTaskClick = async (taskId) => {
+    const doTaskClick = (taskId) => {
       const task = TASKS.find(t => t.id === taskId);
       if (!task) return;
-      if (s.tasks[taskId]?.status === 'done' || s.tasks[taskId]?.status === 'pending') return;
+      if (s.tasks[taskId] === 'done' || s.tasks[taskId] === 'pending') return;
       tg?.openTelegramLink(task.link);
-      s.tasks[taskId] = { status: 'pending' };
+      s.tasks[taskId] = 'pending';
+      save();
       renderTasks();
-      setTimeout(async () => {
-        if (s.tasks[taskId]?.status !== 'pending') return;
-        try {
-          const r = await API.checkTask(taskId);
-          s.tasks[taskId] = { status: 'done' };
-          s.balance = r.balance;
-          playSound('win');
-          renderAll();
-          tg?.showPopup({ title: '✅ Готово!', message: `+${r.reward} ⭐`, buttons: [{ type: 'ok' }] });
-        } catch (e) {
-          s.tasks[taskId] = { status: 'todo' };
-          renderTasks();
-          tg?.showPopup({ title: '❌ Не выполнено', message: e.message, buttons: [{ type: 'ok' }] });
-        }
-      }, 4000);
+      setTimeout(() => {
+        if (s.tasks[taskId] !== 'pending') return;
+        s.tasks[taskId] = 'done';
+        s.bal += task.reward;
+        playSound('win');
+        save();
+        renderTasks();
+        tg?.showPopup({ title: '✅ Готово!', message: `Задание «${task.name}» выполнено!\nНачислено +${task.reward} ⭐`, buttons: [{ type: 'ok' }] });
+      }, 3000);
     };
 
     const renderTasks = () => {
       const list = document.getElementById("tasksList");
-      const doneCount = TASKS.filter(t => s.tasks[t.id]?.status === 'done').length;
+      const doneCount = TASKS.filter(t => s.tasks[t.id] === 'done').length;
       document.getElementById("tasksProgressTotal").textContent = `${doneCount}/${TASKS.length}`;
       list.innerHTML = TASKS.map(task => {
-        const status = s.tasks[task.id]?.status || 'todo';
+        const status = s.tasks[task.id] || 'todo';
         const isDone = status === 'done';
         const isPending = status === 'pending';
         const cls = isDone ? 'done' : (isPending ? 'pending' : '');
@@ -505,29 +432,18 @@
       }).join("");
     };
 
-    const copyRefLink = () => {
-      const refLink = `https://t.me/TopUpGo111_bot?start=ref_${user?.id || '123'}`;
-      navigator.clipboard.writeText(refLink).then(() => {
-        tg?.showPopup({ title: 'Скопировано!', message: 'Ссылка для приглашения друзей скопирована.', buttons: [{ type: 'ok' }] });
-      });
-    };
-
-    const applyPromo = async () => {
-      const code = document.getElementById("promoInput").value.trim();
-      try {
-        const r = await API.promo(code);
-        s.balance = r.balance;
-        s.promo_used = true;
-        playSound('win');
-        renderAll();
-        tg?.showPopup({ title: 'Успех!', message: '+50 ⭐', buttons: [{ type: 'ok' }] });
-      } catch (e) {
-        tg?.showPopup({ title: 'Ошибка', message: e.message, buttons: [{ type: 'ok' }] });
+    const applyPromo = () => {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      if (code === "TOPUP" && !s.promoUsed) {
+        s.promoUsed = true; s.bal += 50; playSound('win'); save();
+        tg?.showPopup({ title: 'Успех!', message: 'Промокод активирован: +50 ⭐', buttons: [{ type: 'ok' }] });
+      } else {
+        tg?.showPopup({ title: 'Ошибка', message: 'Неверный или уже использованный промокод', buttons: [{ type: 'ok' }] });
       }
     };
 
     const getFreeCaseStatus = () => {
-      const timeSince = Date.now() - s.last_free_case;
+      const timeSince = Date.now() - (s.lastFreeCase || 0);
       const locked = timeSince < FREE_CASE_COOLDOWN;
       const remaining = locked ? FREE_CASE_COOLDOWN - timeSince : 0;
       const hours = Math.floor(remaining / 3600000);
@@ -602,19 +518,51 @@
       document.getElementById("turboBtn").classList.toggle("active", turbo);
     };
 
-    const animateLanes = (winners) => new Promise(resolve => {
+    const rollDrop = (drops) => {
+      const r = Math.random() * 100;
+      let acc = 0;
+      for (const d of drops) {
+        acc += d.chance;
+        if (r <= acc) return d;
+      }
+      return drops[drops.length - 1];
+    };
+
+    const openCasesSimultaneously = () => {
+      if (spinning) return;
+      const c = CASES[selectedCase];
+
+      if (c.daily) {
+        const status = getFreeCaseStatus();
+        if (status.locked) {
+          tg?.showPopup({ title: '⏰ Кейс заблокирован', message: `Следующее открытие через: ${formatTime(status.hours, status.minutes, status.seconds)}`, buttons: [{ type: 'ok' }] });
+          return;
+        }
+      }
+
+      const totalPrice = c.price * mult;
+      if (s.bal < totalPrice) {
+        tg?.showPopup({ title: 'Ошибка', message: `Недостаточно звёзд (нужно ${totalPrice} ⭐)`, buttons: [{ type: 'ok' }] });
+        return;
+      }
+
+      spinning = true;
+      s.bal -= totalPrice;
+      if (c.daily) s.lastFreeCase = Date.now();
+      save();
+
+      const winners = Array.from({ length: mult }, () => rollDrop(c.drops));
       const duration = turbo ? 360 : 1850;
+      const totalItems = 34;
+      const winIndex = 27;
       const boxWidth = document.querySelector(".lane-box")?.clientWidth || 320;
       const itemWidth = 82;
-      const winIndex = 27;
       const targetOffset = (winIndex * itemWidth) - (boxWidth / 2) + (itemWidth / 2);
-      const c = CASES[selectedCase];
 
       winners.forEach((winner, idx) => {
         const track = document.getElementById(`track-${idx}`);
-        if (!track) return;
         const items = [];
-        for (let i = 0; i < 34; i++) {
+        for (let i = 0; i < totalItems; i++) {
           const d = i === winIndex ? winner : c.drops[Math.floor(Math.random() * c.drops.length)];
           items.push(`<div class="lane-item"><div class="lane-emoji">${d.emoji}</div><div class="lane-label">${d.name}</div></div>`);
         }
@@ -625,67 +573,50 @@
           track.style.transition = `transform ${duration}ms cubic-bezier(0.12, 0.85, 0.22, 1)`;
           track.style.transform = `translateX(-${targetOffset}px)`;
           if (!turbo) {
-            let t = 0;
-            const int = setInterval(() => { t++; playSound('tick'); if (t > 15) clearInterval(int); }, duration / 20);
+            let ticks = 0;
+            const tickInterval = setInterval(() => { ticks++; playSound('tick'); if (ticks > 15) clearInterval(tickInterval); }, duration / 20);
           }
         });
       });
-      setTimeout(resolve, duration + 120);
-    });
 
-    const openCasesSimultaneously = async () => {
-      if (spinning) return;
-      spinning = true;
-      renderAll();
-      try {
-        const r = await API.openCase(selectedCase, mult);
-        const winners = r.loot.map(l => ({
-          name: l.name, emoji: l.emoji, giftKey: l.giftKey, stars: l.stars, sell: l.sell
-        }));
-        await animateLanes(winners);
-        s.balance = r.balance;
-        s.inventory = r.inventory || s.inventory;
-        if (selectedCase === 'free') s.last_free_case = Date.now();
-        currentLoot = r.loot.map((l, i) => ({ ...l, uid: i + "_" + Date.now(), sold: false }));
+      setTimeout(() => {
         playSound('win');
+        currentLoot = winners.map((w, idx) => ({
+          uid: Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 6),
+          name: w.name, emoji: w.emoji, giftKey: w.giftKey || null, stars: w.stars || 0, sell: w.sell, sold: false
+        }));
+        currentLoot.forEach(item => {
+          if (item.giftKey) s.gifts[item.giftKey] = (s.gifts[item.giftKey] || 0) + 1;
+          else if (item.stars) s.bal += item.stars;
+        });
+        save();
         spinning = false;
         renderAll();
         openLootOverlay();
-      } catch (e) {
-        spinning = false;
-        renderAll();
-        tg?.showPopup({ title: '❌ Ошибка', message: e.message, buttons: [{ type: 'ok' }] });
-      }
+      }, duration + 120);
     };
 
     const openLootOverlay = () => { renderLootOverlay(); document.getElementById("lootOverlay").classList.add("open"); };
     const closeLootOverlay = () => { document.getElementById("lootOverlay").classList.remove("open"); };
     const closeLootOnBackdrop = (e) => { if (e.target.id === "lootOverlay") closeLootOverlay(); };
 
-    const sellLootItem = async (uid) => {
+    const sellLootItem = (uid) => {
       const item = currentLoot.find(x => x.uid === uid);
       if (!item || item.sold) return;
-      try {
-        if (item.giftKey) {
-          const r = await API.sellItem(item.giftKey, item.sell);
-          s.balance = r.balance;
-          s.inventory = r.inventory || s.inventory;
-        } else {
-          // Звёзды уже начислены сервером при открытии
-        }
-        item.sold = true;
-        playSound('sell');
-        renderAll();
-        renderLootOverlay();
-      } catch (e) {
-        tg?.showPopup({ title: 'Ошибка', message: e.message, buttons: [{ type: 'ok' }] });
+      if (item.giftKey) {
+        if (!s.gifts[item.giftKey]) return;
+        s.gifts[item.giftKey] -= 1;
+        if (s.gifts[item.giftKey] === 0) delete s.gifts[item.giftKey];
+      } else {
+        s.bal -= item.stars;
       }
+      s.bal += item.sell;
+      item.sold = true;
+      playSound('sell'); save(); renderLootOverlay();
     };
 
-    const sellAllLoot = async () => {
-      for (const item of currentLoot) {
-        if (!item.sold) await sellLootItem(item.uid);
-      }
+    const sellAllLoot = () => {
+      currentLoot.forEach(item => { if (!item.sold) sellLootItem(item.uid); });
       closeLootOverlay();
     };
 
@@ -708,39 +639,29 @@
       `).join("");
     };
 
-    const sellInventoryGift = async (key) => {
+    const sellInventoryGift = (key) => {
+      if (!s.gifts[key]) return;
       const g = GIFTS[key];
-      try {
-        const r = await API.sellItem(key, g.sell);
-        s.balance = r.balance;
-        s.inventory = r.inventory || s.inventory;
-        playSound('sell');
-        renderAll();
-      } catch (e) {
-        tg?.showPopup({ title: 'Ошибка', message: e.message, buttons: [{ type: 'ok' }] });
-      }
+      s.gifts[key] -= 1;
+      if (s.gifts[key] === 0) delete s.gifts[key];
+      s.bal += g.sell;
+      playSound('sell'); save();
     };
 
-    const sellAllInventory = async () => {
-      const entries = Object.entries(s.inventory).filter(([, count]) => count > 0);
+    const sellAllInventory = () => {
+      const entries = Object.entries(s.gifts).filter(([, count]) => count > 0);
       if (!entries.length) return;
       if (!confirm("Точно продать все?")) return;
-      try {
-        const r = await API.sellAll();
-        s.inventory = {};
-        s.balance = r.balance;
-        playSound('sell');
-        renderAll();
-        tg?.showPopup({ title: '💰 Продано!', message: `+${r.sold} ⭐`, buttons: [{ type: 'ok' }] });
-      } catch (e) {
-        tg?.showPopup({ title: 'Ошибка', message: e.message, buttons: [{ type: 'ok' }] });
-      }
+      let total = 0;
+      entries.forEach(([key, count]) => { total += GIFTS[key].sell * count; });
+      s.gifts = {}; s.bal += total;
+      playSound('sell'); save();
     };
 
     const renderAll = () => {
       const c = CASES[selectedCase];
-      document.getElementById("bal").textContent = s.balance;
-      document.getElementById("profileBal").textContent = s.balance;
+      document.getElementById("bal").textContent = s.bal;
+      document.getElementById("profileBal").textContent = s.bal;
       document.getElementById("caseMiniIcon").textContent = c.icon;
       document.getElementById("caseBoxTitle").textContent = c.name;
 
@@ -762,7 +683,7 @@
         btn.classList.remove('locked');
       }
 
-      document.getElementById("dailyBtn").disabled = Date.now() - s.last_daily < 86400000;
+      document.getElementById("dailyBtn").disabled = Date.now() - s.last < 86400000;
 
       document.getElementById("dropsGrid").innerHTML = c.drops.map(d => `
         <div class="drop-card">
@@ -773,7 +694,7 @@
         </div>
       `).join("");
 
-      const invEntries = Object.entries(s.inventory).filter(([, count]) => count > 0);
+      const invEntries = Object.entries(s.gifts).filter(([, count]) => count > 0);
       const invGrid = document.getElementById("profileInvGrid");
       document.getElementById("invSellAllBtn").disabled = invEntries.length === 0;
       if (!invEntries.length) {
@@ -786,23 +707,6 @@
               <div style="font-size:32px;line-height:1;">${g.emoji}</div>
               <div style="font-size:11px;font-weight:900;line-height:1.15;">${g.name} ×${count}</div>
               <button class="btn-sell" style="width:100%;" onclick="sellInventoryGift('${key}')">${g.sell} ⭐</button>
-            </div>
-          `;
-        }).join("");
-      }
-
-      document.getElementById("refCount").textContent = (s.referrals || []).length;
-      const refList = document.getElementById("refList");
-      if (!s.referrals || s.referrals.length === 0) {
-        refList.innerHTML = `<div style="font-size:11px;color:#64748b;text-align:center;padding:8px;">Пока никто не приглашён</div>`;
-      } else {
-        refList.innerHTML = s.referrals.map(ref => {
-          const date = new Date(ref.date);
-          const dateStr = `${date.getDate().toString().padStart(2,'0')}.${(date.getMonth()+1).toString().padStart(2,'0')}.${date.getFullYear()}`;
-          return `
-            <div class="ref-item">
-              <span class="ref-item-name">${ref.username || 'Friend'}</span>
-              <span class="ref-item-date">${dateStr}</span>
             </div>
           `;
         }).join("");
@@ -828,7 +732,7 @@
       }
     }, 1000);
 
-    loadUser();
+    renderAll();
   </script>
 </body>
 </html>
