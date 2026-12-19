@@ -223,7 +223,7 @@
       line-height: 1.5;
     }
 
-    /* Нижнее меню со снегом сверху (приподнятый сугроб) */
+    /* Нижнее меню со снегом сверху */
     .bottom-nav-wrap {
       position: fixed;
       left: 50%;
@@ -236,13 +236,13 @@
 
     .snow-cap {
       position: absolute;
-      top: -22px;
-      left: 16px;
-      right: 16px;
-      height: 28px;
-      overflow: visible;
+      top: -15px;
+      left: 24px;
+      right: 24px;
+      height: 20px;
       pointer-events: none;
       z-index: 2;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
     }
 
     .bottom-nav {
@@ -349,11 +349,11 @@
 
   <!-- Нижнее меню со снегом -->
   <div class="bottom-nav-wrap">
-    <svg class="snow-cap" viewBox="0 0 400 28" preserveAspectRatio="none">
-      <path d="M0,22 C20,6 45,16 70,11 C95,6 125,2 155,12 C180,20 205,4 235,10 C265,16 295,3 325,11 C350,17 375,6 400,18 L400,28 L0,28 Z" fill="url(#snowGrad)" />
+    <svg class="snow-cap" viewBox="0 0 400 22" preserveAspectRatio="none">
+      <path d="M0,16 Q25,4 55,11 T120,8 T190,12 T260,6 T330,11 T400,14 L400,17 Q370,19 340,17 T270,18 T190,17 T110,18 T40,17 Q15,19 0,16 Z" fill="url(#snowGrad)" />
       <defs>
         <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f8fbff" />
+          <stop offset="0%" stop-color="#ffffff" />
           <stop offset="100%" stop-color="#cbd5e1" />
         </linearGradient>
       </defs>
